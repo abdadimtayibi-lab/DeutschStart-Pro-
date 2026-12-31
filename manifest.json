@@ -1,0 +1,119 @@
+{
+  "id": "./",
+  "name": "DeutschStart Pro — A2–B1 Mastery",
+  "short_name": "DeutschStart",
+  "description": "تطبيق تفاعلي متكامل لتعلم اللغة الألمانية لمستويي A2 و B1 مع التركيز على النطق والصوتيات والقواعد وبناء الجملة والمفردات والمحادثات الواقعية للناطقين بالعربية.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "واجهة DeutschStart Pro على الهاتف"
+    },
+    {
+      "src": "./screenshots/desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "واجهة DeutschStart Pro على الحاسوب"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "استوديو النطق والصوتيات",
+      "short_name": "النطق",
+      "description": "الثنائيات الصوتية وتدريب التحدث بالميكروفون",
+      "url": "./?tab=phonetics",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "أكاديمية القواعد",
+      "short_name": "القواعد",
+      "description": "14 درساً تفاعلياً لمستويي A2 و B1",
+      "url": "./?tab=grammar",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "مختبر بناء الجملة",
+      "short_name": "Satzbau",
+      "description": "16 تحدياً لترتيب الجمل الألمانية",
+      "url": "./?tab=satzbau",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ساحة الاختبارات",
+      "short_name": "الاختبارات",
+      "description": "تحديات القواعد والأدوات والاستماع",
+      "url": "./?tab=quizzes",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
