@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeutschStart Pro — A2–B1 Mastery</title>
+  <!-- Google Fonts: Cairo + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'system-ui', 'sans-serif'],
+            de: ['Plus Jakarta Sans', 'Cairo', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nom: '#2563eb',
+            akk: '#e11d48',
+            dat: '#d97706',
+            das: '#059669',
+            gen: '#7c3aed',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --mesh-1: rgba(37, 99, 235, 0.08);
+      --mesh-2: rgba(124, 58, 237, 0.07);
+      --mesh-3: rgba(5, 150, 105, 0.06);
+    }
+    html.dark {
+      --mesh-1: rgba(37, 99, 235, 0.14);
+      --mesh-2: rgba(124, 58, 237, 0.12);
+      --mesh-3: rgba(5, 150, 105, 0.08);
+    }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-image:
+        radial-gradient(at 0% 0%, var(--mesh-1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, var(--mesh-2) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, var(--mesh-3) 0px, transparent 50%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-de {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+      unicode-bidi: isolate;
+    }
+    .font-ipa {
+      font-family: 'JetBrains Mono', monospace;
+      unicode-bidi: isolate;
+    }
+    .ltr-iso {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* German Flag Accent Bar */
+    .flag-bar {
+      background: linear-gradient(90deg, #0f172a 0%, #0f172a 33.3%, #e11d48 33.3%, #e11d48 66.6%, #f59e0b 66.6%, #f59e0b 100%);
+    }
+
+    /* Glass Card */
+    .glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.dark .glass {
+      background: rgba(15, 23, 42, 0.84);
+    }
+
+    /* 3D Flip Flashcard */
+    .perspective-1000 { perspective: 1200px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .animate-pop { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pulse-ring { animation: pulseRing 1.3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+    .eq-wave span {
+      display: inline-block;
+      width: 3px;
+      height: 100%;
+      border-radius: 999px;
+      background: currentColor;
+      animation: eqBar 0.7s ease-in-out infinite;
+    }
+    .eq-wave span:nth-child(2) { animation-delay: 0.14s; }
+    .eq-wave span:nth-child(3) { animation-delay: 0.28s; }
+    .eq-wave span:nth-child(4) { animation-delay: 0.42s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-24 lg:pb-0 transition-colors duration-300">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[120]"></canvas>
+
+  <!-- ==================== DESKTOP SIDEBAR (RTL RIGHT) ==================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-72 glass border-l border-slate-200/80 dark:border-slate-800 fixed top-0 right-0 h-screen z-30">
+    <div class="flag-bar h-1.5 w-full"></div>
+    <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-blue-500/25">
+        DS
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-base font-black font-de tracking-tight ltr-iso">DeutschStart</h1>
+          <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-blue-600 to-purple-600 text-white text-[9px] font-black uppercase">A2–B1</span>
+        </div>
+        <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">إتقان النطق والقواعد</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto" id="desktop-nav"></nav>
+
+    <!-- Bottom Progress Box -->
+    <div class="p-4 m-3.5 rounded-2xl bg-slate-900 dark:bg-slate-800/90 text-white shadow-xl border border-white/10">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-extrabold text-blue-300" id="side-cefr-label">المستوى A2 → B1</span>
+        <span class="text-[11px] font-bold bg-white/15 px-2 py-0.5 rounded-full" id="side-xp">0 XP</span>
+      </div>
+      <div class="space-y-2 text-[11px]">
+        <div>
+          <div class="flex justify-between text-slate-300 mb-0.5"><span>إتقان A2</span><span id="side-a2-pct">0%</span></div>
+          <div class="w-full bg-white/15 h-1.5 rounded-full overflow-hidden"><div id="side-a2-bar" class="bg-blue-400 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-slate-300 mb-0.5"><span>إتقان B1</span><span id="side-b1-pct">0%</span></div>
+          <div class="w-full bg-white/15 h-1.5 rounded-full overflow-hidden"><div id="side-b1-bar" class="bg-purple-400 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+        </div>
+      </div>
+      <button onclick="openCheatSheet()" class="mt-3 w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <span>📑</span> ملخص القواعد والصوتيات
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div class="flex-1 lg:mr-72 flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
+      <div class="flag-bar h-1 w-full lg:hidden"></div>
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Mobile Brand -->
+        <div class="flex items-center gap-2 lg:hidden shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-black text-xs shadow">DS</div>
+          <span class="font-black text-sm font-de ltr-iso hidden sm:inline">DeutschStart <span class="text-blue-600">A2–B1</span></span>
+        </div>
+
+        <!-- Global CEFR Level Filter -->
+        <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70" id="cefr-filter-bar">
+          <button onclick="setCefrFilter('all')" data-lvl="all" class="cefr-btn px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-extrabold transition">الكل</button>
+          <button onclick="setCefrFilter('A2')" data-lvl="A2" class="cefr-btn px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-extrabold transition">A2</button>
+          <button onclick="setCefrFilter('B1')" data-lvl="B1" class="cefr-btn px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-extrabold transition">B1</button>
+        </div>
+
+        <!-- Live Speaking Indicator -->
+        <div id="live-speaking-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-md">
+          <div class="eq-wave flex items-end gap-0.5 h-3.5 text-white">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="hidden md:inline">جارٍ النطق...</span>
+        </div>
+
+        <!-- Right Quick Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="hidden sm:flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2.5 py-1.5 rounded-xl font-extrabold text-xs border border-amber-200/70 dark:border-amber-900">
+            <span>⚡</span><span id="stat-xp">0</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-1 bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 px-2.5 py-1.5 rounded-xl font-extrabold text-xs border border-rose-200/70 dark:border-rose-900">
+            <span>🔥</span><span id="stat-streak">1</span>
+          </div>
+          <button onclick="openCheatSheet()" class="px-2.5 sm:px-3 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800 hover:bg-blue-100 text-xs font-extrabold flex items-center gap-1 transition" title="ملخص القواعد والصوتيات">
+            <span>📑</span><span class="hidden md:inline">المرجع السريع</span>
+          </button>
+          <button onclick="toggleTheme()" id="btn-theme" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-sm transition" title="تبديل المظهر">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6"></main>
+  </div>
+
+  <!-- ==================== MOBILE FLOATING BOTTOM NAV ==================== -->
+  <nav class="lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-30 glass rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xl px-1 py-1.5">
+    <div class="grid grid-cols-7 gap-0.5" id="mobile-nav"></div>
+  </nav>
+
+  <!-- ==================== CHEAT-SHEET DRAWER / MODAL ==================== -->
+  <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 animate-pop overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black">📑 المرجع السريع للقواعد والصوتيات (A2–B1)</h3>
+          <p class="text-xs text-slate-500">جداول الإعراب، النهايات، حروف الجر، الروابط، وأصوات IPA</p>
+        </div>
+        <button onclick="closeCheatSheet()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-slate-500">✕</button>
+      </div>
+      <div class="px-5 pt-3 flex gap-2 border-b border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar pb-3">
+        <button onclick="renderCheatTab('cases')" class="cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white" data-cs="cases">Nom/Akk/Dat/Gen</button>
+        <button onclick="renderCheatTab('adj')" class="cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800" data-cs="adj">نهايات الصفات</button>
+        <button onclick="renderCheatTab('prep')" class="cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800" data-cs="prep">Wechselpräpositionen</button>
+        <button onclick="renderCheatTab('conn')" class="cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800" data-cs="conn">الروابط وترتيب الجملة</button>
+        <button onclick="renderCheatTab('ipa')" class="cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800" data-cs="ipa">أصوات IPA</button>
+      </div>
+      <div id="cheatsheet-body" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MICROPHONE PRONUNCIATION COACH MODAL ==================== -->
+  <div id="mic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-pop relative">
+      <button onclick="closeMicModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-slate-500">✕</button>
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-extrabold mb-2">🎤 مدرب النطق بالميكروفون</span>
+        <p class="text-lg sm:text-xl font-black font-de ltr-iso text-slate-900 dark:text-white" id="mic-target-de">Ich habe mich gefreut.</p>
+        <p class="text-xs font-ipa text-slate-400 mt-1 ltr-iso" id="mic-target-ipa"></p>
+        <p class="text-xs font-bold text-slate-500 mt-1" id="mic-target-ar"></p>
+      </div>
+      <div class="flex justify-center gap-2 mb-5">
+        <button onclick="speakGerman(micTarget.de, 0.98)" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">🔊 عادي (0.98)</button>
+        <button onclick="speakGerman(micTarget.de, 0.72)" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🐢 بطيء (0.72)</button>
+        <button onclick="speakGerman(micTarget.de, 0.52)" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🐌 بطيء جداً (0.52)</button>
+      </div>
+      <div class="flex flex-col items-center py-2">
+        <div class="relative">
+          <div id="mic-ring" class="hidden absolute inset-0 rounded-full bg-rose-500 animate-pulse-ring"></div>
+          <button onclick="runSpeechRecognition()" class="relative w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-rose-500 text-white text-3xl flex items-center justify-center shadow-xl active:scale-95 transition">🎤</button>
+        </div>
+        <p id="mic-status" class="mt-3 text-xs font-bold text-slate-500 text-center">اضغط على الميكروفون وانطق الجملة بالألمانية</p>
+      </div>
+      <div id="mic-result" class="hidden mt-3 p-4 rounded-2xl border text-center"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[110] hidden px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-extrabold shadow-2xl items-center gap-2">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== CORE JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    /***********************************************************************
+     * 1. STATE & LOCAL STORAGE
+     ***********************************************************************/
+    const STORE_KEY = 'deutschstart_a2_b1_v1';
+    const DEFAULT_STATE = {
+      theme: 'light',
+      cefrFilter: 'all', // 'all' | 'A2' | 'B1'
+      xp: 0,
+      streak: 1,
+      lastVisit: new Date().toDateString(),
+      weeklyXp: [20, 35, 15, 45, 30, 50, 0],
+      completedGrammar: [],
+      discTotal: 0,
+      discCorrect: 0,
+      srs: {}, // wordId -> { interval: days, due: timestamp, rating }
+      highScores: {},
+      activeTab: 'dashboard'
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          state = { ...DEFAULT_STATE, ...JSON.parse(raw) };
+          const today = new Date().toDateString();
+          if (state.lastVisit !== today) {
+            const yest = new Date(Date.now() - 86400000).toDateString();
+            state.streak = state.lastVisit === yest ? state.streak + 1 : 1;
+            state.weeklyXp = [...state.weeklyXp.slice(1), 0];
+            state.lastVisit = today;
+            saveState();
+          }
+        }
+      } catch (e) { console.warn('Storage load error', e); }
+      applyTheme();
+      updateHeaderUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn('Storage save error', e); }
+      updateHeaderUI();
+    }
+
+    function applyTheme() {
+      const h = document.documentElement;
+      const b = document.getElementById('btn-theme');
+      if (state.theme === 'dark') { h.classList.add('dark'); if (b) b.textContent = '☀️'; }
+      else { h.classList.remove('dark'); if (b) b.textContent = '🌙'; }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function setCefrFilter(lvl) {
+      state.cefrFilter = lvl;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function addXP(amount, msg = '') {
+      state.xp += amount;
+      state.weeklyXp[state.weeklyXp.length - 1] += amount;
+      saveState();
+      if (msg) showToast(`+${amount} XP — ${msg}`, '⚡');
+    }
+
+    function updateHeaderUI() {
+      const xpEl = document.getElementById('stat-xp');
+      const stEl = document.getElementById('stat-streak');
+      const sideXp = document.getElementById('side-xp');
+      if (xpEl) xpEl.textContent = state.xp;
+      if (stEl) stEl.textContent = state.streak;
+      if (sideXp) sideXp.textContent = `${state.xp} XP`;
+
+      // CEFR filter buttons
+      document.querySelectorAll('.cefr-btn').forEach(btn => {
+        const active = btn.dataset.lvl === state.cefrFilter;
+        btn.className = `cefr-btn px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-extrabold transition ${
+          active
+            ? 'bg-blue-600 text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60'
+        }`;
+      });
+
+      // A2 / B1 progress bars
+      const a2Total = GRAMMAR_LESSONS.filter(g => g.level === 'A2').length;
+      const b1Total = GRAMMAR_LESSONS.filter(g => g.level === 'B1').length;
+      const a2Done = state.completedGrammar.filter(id => id.startsWith('a2_')).length;
+      const b1Done = state.completedGrammar.filter(id => id.startsWith('b1_')).length;
+      const a2Pct = Math.round((a2Done / a2Total) * 100);
+      const b1Pct = Math.round((b1Done / b1Total) * 100);
+      const elA2P = document.getElementById('side-a2-pct');
+      const elA2B = document.getElementById('side-a2-bar');
+      const elB1P = document.getElementById('side-b1-pct');
+      const elB1B = document.getElementById('side-b1-bar');
+      if (elA2P) elA2P.textContent = `${a2Pct}%`;
+      if (elA2B) elA2B.style.width = `${a2Pct}%`;
+      if (elB1P) elB1P.textContent = `${b1Pct}%`;
+      if (elB1B) elB1B.style.width = `${b1Pct}%`;
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✨') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+    }
+
+    function filterByCefr(arr) {
+      if (state.cefrFilter === 'all') return arr;
+      return arr.filter(x => x.level === state.cefrFilter);
+    }
+
+    /***********************************************************************
+     * 2. AUDIO & SPEECH RECOGNITION ENGINE
+     ***********************************************************************/
+    let voicesList = [];
+    function refreshVoices() {
+      if ('speechSynthesis' in window) voicesList = window.speechSynthesis.getVoices();
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speakGerman(text, rate = 0.98, opts = {}) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم النطق الصوتي التلقائي', '⚠️');
+        if (opts.onEnd) opts.onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      refreshVoices();
+      const deVoices = voicesList.filter(v => v.lang.toLowerCase().startsWith('de'));
+      const chosen = deVoices.find(v => v.lang === 'de-DE' && v.name.includes('Google')) ||
+                     deVoices.find(v => v.lang === 'de-DE') || deVoices[0];
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'de-DE';
+      utt.rate = rate;
+      utt.pitch = opts.pitch || 1.0;
+      if (chosen) utt.voice = chosen;
+
+      const pill = document.getElementById('live-speaking-pill');
+      pill.classList.remove('hidden'); pill.classList.add('flex');
+
+      const done = () => {
+        pill.classList.add('hidden'); pill.classList.remove('flex');
+        if (opts.onEnd) opts.onEnd();
+      };
+      utt.onend = done;
+      utt.onerror = done;
+      window.speechSynthesis.speak(utt);
+    }
+
+    // Mic Coach
+    let micTarget = { de: '', ipa: '', ar: '' };
+    let recObj = null;
+
+    function openMicModal(de, ipa = '', ar = '') {
+      micTarget = { de, ipa, ar };
+      document.getElementById('mic-target-de').textContent = de;
+      document.getElementById('mic-target-ipa').textContent = ipa;
+      document.getElementById('mic-target-ar').textContent = ar;
+      document.getElementById('mic-result').classList.add('hidden');
+      document.getElementById('mic-status').textContent = 'اضغط على الميكروفون وانطق الجملة بالألمانية';
+      document.getElementById('mic-ring').classList.add('hidden');
+      const m = document.getElementById('mic-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeMicModal() {
+      if (recObj) { try { recObj.stop(); } catch (e) {} }
+      const m = document.getElementById('mic-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateWords(expected, spoken) {
+      const clean = s => s.toLowerCase().replace(/[.,!?;:„“"'()]/g, '').trim();
+      const expWords = expected.split(/\s+/).filter(Boolean);
+      const spkWords = clean(spoken).split(/\s+/).filter(Boolean);
+      let totalScore = 0;
+      const diffHtml = expWords.map((w, i) => {
+        const cw = clean(w);
+        let best = 0;
+        spkWords.forEach(sw => {
+          const sim = sw === cw ? 1 : Math.max(0, 1 - levenshtein(cw, sw) / Math.max(cw.length, sw.length));
+          if (sim > best) best = sim;
+        });
+        totalScore += best;
+        const cls = best >= 0.85 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                  : best >= 0.55 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                  : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300';
+        return `<span class="inline-block px-2 py-0.5 rounded-lg font-de font-bold text-xs m-0.5 ${cls}">${w}</span>`;
+      }).join('');
+      const pct = Math.round((totalScore / Math.max(1, expWords.length)) * 100);
+      return { pct, diffHtml };
+    }
+
+    function runSpeechRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById('mic-status');
+      const res = document.getElementById('mic-result');
+      const ring = document.getElementById('mic-ring');
+      if (!SR) {
+        res.className = 'mt-3 p-4 rounded-2xl border bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900 text-xs font-bold text-amber-800 dark:text-amber-300';
+        res.innerHTML = 'متصفحك لا يدعم التعرف الصوتي تلقائياً. جرب Google Chrome لتجربة مدرب النطق بالميكروفون.';
+        res.classList.remove('hidden');
+        return;
+      }
+      try {
+        recObj = new SR();
+        recObj.lang = 'de-DE';
+        recObj.interimResults = false;
+        ring.classList.remove('hidden');
+        st.textContent = '🎙️ جارٍ الاستماع... تحدث الآن';
+        res.classList.add('hidden');
+        recObj.onresult = (e) => {
+          ring.classList.add('hidden');
+          const heard = e.results[0][0].transcript;
+          const { pct, diffHtml } = evaluateWords(micTarget.de, heard);
+          const ok = pct >= 75;
+          if (ok) addXP(pct >= 90 ? 12 : 8, `نطق دقيق ${pct}%`);
+          st.textContent = ok ? 'أداء رائع! استمر هكذا 🎉' : 'قريب جداً! استمع ببطء وحاول مجدداً';
+          res.className = `mt-3 p-4 rounded-2xl border text-center ${ok ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900' : 'bg-rose-50/70 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900'}`;
+          res.innerHTML = `
+            <div class="text-2xl font-black mb-2">${pct}% تطابق</div>
+            <div class="ltr-iso mb-2">${diffHtml}</div>
+            <p class="text-[11px] text-slate-500">سمعنا: <span class="font-de ltr-iso font-bold">"${heard}"</span></p>
+          `;
+          res.classList.remove('hidden');
+        };
+        recObj.onerror = () => { ring.classList.add('hidden'); st.textContent = 'تعذر التقاط الصوت، تأكد من إذن الميكروفون'; };
+        recObj.onend = () => ring.classList.add('hidden');
+        recObj.start();
+      } catch (e) { ring.classList.add('hidden'); }
+    }
+
+    // Confetti Canvas
+    function triggerConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const cols = ['#2563eb', '#e11d48', '#d97706', '#059669', '#7c3aed'];
+      const ps = Array.from({ length: 80 }, () => ({
+        x: Math.random() * c.width, y: -15 - Math.random() * 100,
+        r: 4 + Math.random() * 5, col: cols[Math.floor(Math.random() * cols.length)],
+        vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4, a: Math.random() * 6
+      }));
+      let f = 0;
+      (function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ps.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.a += 0.12;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.5);
+          ctx.restore();
+        });
+        if (++f < 120) requestAnimationFrame(loop);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    /***********************************************************************
+     * 3. CORE DATA: PHONETICS, 14 GRAMMAR LESSONS, SATZBAU, VOCAB, DIALOGUES, QUIZZES
+     ***********************************************************************/
+    const MINIMAL_PAIRS = [
+      { title: 'ich-Laut [ç] مقابل sch [ʃ]', ipa: '[ç] vs [ʃ]', tip: 'لـ [ç] ابتسم بخفة واترك طرف اللسان خلف الأسنان السفلية مع دفع هواء خفيف. لـ [ʃ] ضمّ الشفتين للأمام مثل «ش».', a: { w: 'Kirche', p: '[ˈkɪʁçə]', m: 'كنيسة' }, b: { w: 'Kirsche', p: '[ˈkɪʁʃə]', m: 'كرز' }, ex: 'In der Kirche isst niemand eine Kirsche.' },
+      { title: 'ich-Laut [ç] مقابل ach-Laut [x]', ipa: '[ç] vs [x]', tip: 'بعد (a, o, u, au) ينطق ch خاءً عميقة [x] مثل Nacht، وبعد باقي الحروف والأوملاوت ينطق [ç] خفيفاً مثل nicht.', a: { w: 'nicht', p: '[nɪçt]', m: 'لا / ليس' }, b: { w: 'Nacht', p: '[naxt]', m: 'ليل' }, ex: 'In der Nacht ist es nicht hell.' },
+      { title: 'الأوملاوت: o مقابل ö', ipa: '[oː] vs [øː]', tip: 'لنطق ö: قل صوت «إيه» مع إبقاء الشفتين مستديرتين ومضمومتين كأنك تقول O.', a: { w: 'schon', p: '[ʃoːn]', m: 'بالفعل' }, b: { w: 'schön', p: '[ʃøːn]', m: 'جميل' }, ex: 'Das ist schon sehr schön!' },
+      { title: 'الأوملاوت: u مقابل ü', ipa: '[uː] vs [yː]', tip: 'لنطق ü: قل صوت «إي» (ممدودة) وشفتاك مضمومتان بشدة للأمام.', a: { w: 'Hüte', p: '[ˈhyːtə]', m: 'قبعات (طويل)' }, b: { w: 'Hütte', p: '[ˈhʏtə]', m: 'كوخ (قصير)' }, ex: 'In der Hütte liegen zwei Hüte.' },
+      { title: 'i مقابل ü (lying vs liegen)', ipa: '[iː] vs [yː]', tip: 'خطأ شائع للناطقين بالعربية: الخلط بين ie و ü يغير المعنى تماماً.', a: { w: 'liegen', p: '[ˈliːɡn̩]', m: 'يستلقي' }, b: { w: 'lügen', p: '[ˈlyːɡn̩]', m: 'يكذب' }, ex: 'Er darf nicht lügen, wenn er krank im Bett liegen muss.' },
+      { title: 'e مقابل ä', ipa: '[eː] vs [ɛː]', tip: 'حرف ä يفتح الفك أكثر قليلاً من e المغلقة.', a: { w: 'Ehre', p: '[ˈeːʁə]', m: 'شرف' }, b: { w: 'Ähre', p: '[ˈɛːʁə]', m: 'سنبلة' }, ex: 'Die goldene Ähre ist eine Ehre für den Bauern.' },
+      { title: 'الانفجاريات: p مقابل b', ipa: '[pʰ] vs [b]', tip: 'في الألمانية p تخرج مع نفخة هواء قوية (Aspiration)، بينما b لينة دون هواء.', a: { w: 'Paar', p: '[pʰaːɐ̯]', m: 'زوج' }, b: { w: 'Bar', p: '[baːɐ̯]', m: 'حانة / نقداً' }, ex: 'Das Paar zahlt in der Bar.' },
+      { title: 'الانفجاريات: t مقابل d', ipa: '[tʰ] vs [d]', tip: 'اللسان عند اللثة العلوية، وt مع دفعة هواء أوضح من d.', a: { w: 'Tier', p: '[tʰiːɐ̯]', m: 'حيوان' }, b: { w: 'Dir', p: '[diːɐ̯]', m: 'لك' }, ex: 'Ich zeige dir das Tier.' },
+      { title: 'الانفجاريات: k مقابل g', ipa: '[kʰ] vs [ɡ]', tip: 'k قوية مع هواء من مؤخرة اللسان، g تشبه الجيم المصرية.', a: { w: 'Kunst', p: '[kʰʊnst]', m: 'فن' }, b: { w: 'Gunst', p: '[ɡʊnst]', m: 'معروف / فضل' }, ex: 'Moderne Kunst braucht oft Gunst.' },
+      { title: 'طول الحركة: a مقابل aa', ipa: '[aː] vs [a]', tip: 'حرف العلة الطويل أمام ساكن واحد (Staat) والقصير أمام ساكنين (Stadt).', a: { w: 'Staat', p: '[ʃtaːt]', m: 'دولة' }, b: { w: 'Stadt', p: '[ʃtat]', m: 'مدينة' }, ex: 'Die Hauptstadt unseres Staates ist groß.' },
+      { title: 'طول الحركة: ie مقابل i', ipa: '[iː] vs [ɪ]', tip: 'ie دائماً طويلة وممدودة، بينما i أمام ساكنين مكررين قصيرة ومبتورة.', a: { w: 'Miete', p: '[ˈmiːtə]', m: 'إيجار' }, b: { w: 'Mitte', p: '[ˈmɪtə]', m: 'منتصف' }, ex: 'Ich zahle die Miete zur Mitte des Monats.' },
+      { title: 'طول الحركة: o مقابل oo/ff', ipa: '[oː] vs [ɔ]', tip: 'أمام حرف f واحد تكون o طويلة (Ofen)، وأمام ff تصبح قصيرة (offen).', a: { w: 'Ofen', p: '[ˈoːfn̩]', m: 'فرن' }, b: { w: 'offen', p: '[ˈɔfn̩]', m: 'مفتوح' }, ex: 'Der Ofen ist noch offen.' },
+      { title: 'المدود المركبة: ei مقابل ie', ipa: '[aɪ] vs [iː]', tip: 'قاعدة ذهبية: انظر للحرف الثاني! ei تُنطق «آي»، و ie تُنطق «إي».', a: { w: 'Wein', p: '[vaɪn]', m: 'نبيذ' }, b: { w: 'Wien', p: '[viːn]', m: 'فيينا' }, ex: 'In Wien trinken viele Gäste Wein.' },
+      { title: 'z [ts] مقابل s [z] مقابل ß [s]', ipa: '[ts] vs [z]', tip: 'Z دائماً «تس»، و s قبل حرف علة «ز»، و ß «س» حادة.', a: { w: 'Zeit', p: '[tsaɪt]', m: 'وقت' }, b: { w: 'seit', p: '[zaɪt]', m: 'منذ' }, ex: 'Seit langer Zeit habe ich keine Zeit.' },
+      { title: 'الأصوات المركبة: pf و w/v', ipa: '[pf] & [v]/[f]', tip: 'ضم الشفتين لـ pf بسرعة، وتذكر: w = [v] و v = [f] غالباً.', a: { w: 'Pferd', p: '[pfeːɐ̯t]', m: 'حصان' }, b: { w: 'Apfel', p: '[ˈapfl̩]', m: 'تفاحة' }, ex: 'Das Pferd frisst den Apfel gern.' },
+      { title: 'النهاية -ig و حرف r', ipa: '[-ɪç] & [ɐ]', tip: 'النهاية -ig تنطق [ɪç] في الفصحى (König). وحرف r في نهاية المقطع يذوب كفتحة [ɐ] (Lehrer).', a: { w: 'König', p: '[ˈkøːnɪç]', m: 'ملك' }, b: { w: 'zwanzig', p: '[ˈtsvantsɪç]', m: 'عشرون' }, ex: 'Der König hat zwanzig Lehrer eingeladen.' }
+    ];
+
+    const DISC_PAIRS = [
+      { a:'Kirche', b:'Kirsche', am:'كنيسة', bm:'كرز', ipaA:'[ˈkɪʁçə]', ipaB:'[ˈkɪʁʃə]', tip:'انتبه: ch خفيفة مقابل sch!' },
+      { a:'Staat', b:'Stadt', am:'دولة', bm:'مدينة', ipaA:'[ʃtaːt]', ipaB:'[ʃtat]', tip:'حركة طويلة مقابل قصيرة!' },
+      { a:'Miete', b:'Mitte', am:'إيجار', bm:'منتصف', ipaA:'[ˈmiːtə]', ipaB:'[ˈmɪtə]', tip:'ie طويلة مقابل i قصيرة!' },
+      { a:'Paar', b:'Bar', am:'زوج', bm:'نقداً', ipaA:'[pʰaːɐ̯]', ipaB:'[baːɐ̯]', tip:'نفخة هواء قوية مع p!' },
+      { a:'Hüte', b:'Hütte', am:'قبعات', bm:'كوخ', ipaA:'[ˈhyːtə]', ipaB:'[ˈhʏtə]', tip:'ü طويلة مقابل قصيرة!' },
+      { a:'Wein', b:'Wien', am:'نبيذ', bm:'فيينا', ipaA:'[vaɪn]', ipaB:'[viːn]', tip:'ei = آي، ie = إي!' },
+      { a:'liegen', b:'lügen', am:'يستلقي', bm:'يكذب', ipaA:'[ˈliːɡn̩]', ipaB:'[ˈlyːɡn̩]', tip:'الشفاه مستديرة في lügen!' },
+      { a:'Ofen', b:'offen', am:'فرن', bm:'مفتوح', ipaA:'[ˈoːfn̩]', ipaB:'[ˈɔfn̩]', tip:'o طويلة مقابل قصيرة!' },
+      { a:'Tier', b:'Dir', am:'حيوان', bm:'لك', ipaA:'[tʰiːɐ̯]', ipaB:'[diːɐ̯]', tip:'نفخة هواء مع t!' },
+      { a:'schon', b:'schön', am:'بالفعل', bm:'جميل', ipaA:'[ʃoːn]', ipaB:'[ʃøːn]', tip:'صوت الأوملاوت ö!' },
+      { a:'Zeit', b:'seit', am:'وقت', bm:'منذ', ipaA:'[tsaɪt]', ipaB:'[zaɪt]', tip:'z = تس، s = ز!' },
+      { a:'nicht', b:'Nacht', am:'لا', bm:'ليل', ipaA:'[nɪçt]', ipaB:'[naxt]', tip:'ich-Laut مقابل ach-Laut!' }
+    ];
+
+    const ZUNGENBRECHER = [
+      { level:'A2', de:'Fischers Fritz fischt frische Fische.', ar:'فريتز يصطاد سمكاً طازجاً.', focus:'f / fr / sch' },
+      { level:'A2', de:'Blaukraut bleibt Blaukraut und Brautkleid bleibt Brautkleid.', ar:'الملفوف الأحمر يبقى كذلك وفستان الزفاف يبقى كذلك.', focus:'bl / br / au' },
+      { level:'A2', de:'Zwanzig Zwerge zeigen zu zehn Zielscheiben.', ar:'عشرون قزماً يشيرون لعشرة أهداف.', focus:'z [ts] / zw' },
+      { level:'A2', de:'In Ulm und um Ulm und um Ulm herum.', ar:'في أولم وحول أولم وحولها.', focus:'U / um' },
+      { level:'B1', de:'Entschuldigen Sie, könnten Sie das bitte etwas langsamer wiederholen?', ar:'عذراً، هل يمكنك تكرار ذلك ببطء أكثر من فضلك؟', focus:'Konjunktiv II & -en' },
+      { level:'B1', de:'Obwohl ich gestern spät ins Bett gegangen bin, bin ich pünktlich aufgestanden.', ar:'رغم أنني ذهبت للنوم متأخراً، استيقظت في الموعد.', focus:'Nebensatz & ü' },
+      { level:'B1', de:'Das ist die schwierigste Prüfung, die ich jemals geschrieben habe.', ar:'هذا أصعب امتحان كتبته على الإطلاق.', focus:'Superlativ & ch/sch' },
+      { level:'B1', de:'Der König hat zwanzig wichtige Verträge unterschrieben.', ar:'وقّع الملك على عشرين عقداً مهماً.', focus:'-ig [ɪç] & ö' },
+      { level:'B1', de:'Wenn ich mehr Zeit hätte, würde ich täglich Deutsch sprechen.', ar:'لو كان لدي وقت أكثر، لتحدثت الألمانية يومياً.', focus:'ä/ü & Konjunktiv II' },
+      { level:'B1', de:'Nachdem er den Vertrag gelesen hatte, schickte er die E-Mail ab.', ar:'بعد أن قرأ العقد، أرسل البريد الإلكتروني.', focus:'Plusquamperfekt & ch' }
+    ];
+
+    const GRAMMAR_LESSONS = [
+      // ====== A2 LESSONS (7) ======
+      {
+        id:'a2_prep', level:'A2', title:'Akkusativ مقابل Dativ + Wechselpräpositionen',
+        summary:'حروف الجر ذات الحالتين (Wo? للسكون Dativ / Wohin? للحركة Akkusativ)',
+        formula:'Wo? (مكان ثابت) → Dativ  |  Wohin? (اتجاه/حركة) → Akkusativ',
+        table:{ headers:['الحالة','Maskulin (der)','Feminin (die)','Neutrum (das)','Plural (die)'],
+          rows:[
+            ['Nominativ','der / ein','die / eine','das / ein','die / —'],
+            ['Akkusativ','den / einen','die / eine','das / ein','die / —'],
+            ['Dativ','dem / einem','der / einer','dem / einem','den + n / —']
+          ]},
+        examples:[
+          { de:'Das Buch liegt auf <span class="text-amber-600 font-black">dem</span> Tisch.', ar:'الكتاب موضوع على الطاولة. (Wo? → Dativ)', plain:'Das Buch liegt auf dem Tisch.' },
+          { de:'Ich lege das Buch auf <span class="text-rose-600 font-black">den</span> Tisch.', ar:'أضع الكتاب على الطاولة. (Wohin? → Akkusativ)', plain:'Ich lege das Buch auf den Tisch.' },
+          { de:'Wir sitzen in <span class="text-amber-600 font-black">der</span> Küche.', ar:'نحن نجلس في المطبخ. (Wo?)', plain:'Wir sitzen in der Küche.' },
+          { de:'Sie geht in <span class="text-rose-600 font-black">die</span> Küche.', ar:'هي تذهب إلى المطبخ. (Wohin?)', plain:'Sie geht in die Küche.' }
+        ],
+        mistakes:[
+          { w:'Ich gehe in dem Park.', c:'Ich gehe in den Park.', why:'مع وجود حركة واتجاه (Wohin?) نستخدم Akkusativ (den) وليس Dativ.' },
+          { w:'Der Schlüssel hängt an der Wand → an die Wand hängen (سكون)', c:'Der Schlüssel hängt an der Wand.', why:'الفعل hängen هنا بمعنى «معلق» (ثابت) فيأخذ Dativ.' }
+        ],
+        quiz:[
+          { q:'Ich stelle die Flasche ___ Kühlschrank. (مذكر)', opts:['in den','in dem','in der'], ok:0, exp:'stellen يدل على حركة واتجاه (Wohin?) ← Akkusativ مع der تصبح den.' },
+          { q:'Die Lampe hängt über ___ Sofa. (محايد)', opts:['das','dem','den'], ok:1, exp:'الفعل يدل على ثبات (Wo?) ← Dativ مع das تصبح dem.' },
+          { q:'Setz dich bitte neben ___ Frau!', opts:['die','der','dem'], ok:0, exp:'الجلوس يتضمن حركة (Wohin?) ← Akkusativ مع die تبقى die.' }
+        ]
+      },
+      {
+        id:'a2_perfekt', level:'A2', title:'الماضي المركب Perfekt (haben / sein)',
+        summary:'كيف نحكي عن الماضي في المحادثة اليومية مع Partizip II في آخر الجملة.',
+        formula:'Subjekt + [haben / sein] (الموقع 2) + ... + Partizip II (النهاية)',
+        table:{ headers:['نوع الفعل','المساعد','مثال المصدر','Partizip II'],
+          rows:[
+            ['قياسي (عادي)','haben','lernen / machen','gelernt / gemacht'],
+            ['شاذ (قوي)','haben','schreiben / trinken','geschrieben / getrunken'],
+            ['حركة / تغيّر حالة','sein','fahren / aufstehen','gefahren / aufgestanden'],
+            ['غير منفصل','haben','verstehen / besuchen','verstanden / besucht']
+          ]},
+        examples:[
+          { de:'Ich <span class="text-blue-600 font-black">habe</span> gestern Deutsch <span class="text-purple-600 font-black">gelernt</span>.', ar:'تعلمتُ الألمانية أمس.', plain:'Ich habe gestern Deutsch gelernt.' },
+          { de:'Wir <span class="text-blue-600 font-black">sind</span> nach Berlin <span class="text-purple-600 font-black">gefahren</span>.', ar:'سافرنا إلى برلين. (حركة → sein)', plain:'Wir sind nach Berlin gefahren.' },
+          { de:'Er <span class="text-blue-600 font-black">ist</span> früh <span class="text-purple-600 font-black">aufgestanden</span>.', ar:'استيقظ مبكراً. (منفصل + تغير حالة)', plain:'Er ist früh aufgestanden.' },
+          { de:'Hast du den Text <span class="text-purple-600 font-black">verstanden</span>?', ar:'هل فهمت النص؟ (بلا ge-)', plain:'Hast du den Text verstanden?' }
+        ],
+        mistakes:[
+          { w:'Ich habe nach Hause gegangen.', c:'Ich bin nach Hause gegangen.', why:'الأفعال التي تعبر عن انتقال من مكان لآخر تأخذ sein وليس haben.' },
+          { w:'Ich habe ihn gebesucht.', c:'Ich habe ihn besucht.', why:'الأفعال المبدوءة بـ (be-, ver-, ent-, zer-) لا تأخذ ge- أبداً!' }
+        ],
+        quiz:[
+          { q:'Gestern ___ ich mit dem Zug nach München gefahren.', opts:['habe','bin','war'], ok:1, exp:'fahren فعل حركة مع انتقال مكان، لذا يأخذ المساعد sein.' },
+          { q:'Was ist das Partizip II من الفعل "verstehen"؟', opts:['geverstanden','versteht','verstanden'], ok:2, exp:'الفعل غير منفصل (ver-) فلا يأخذ ge-.' },
+          { q:'Wir haben ein neues Auto ___.', opts:['gekauft','kaufen','gekaufen'], ok:0, exp:'kaufen فعل قياسي ← ge + kauf + t = gekauft.' }
+        ]
+      },
+      {
+        id:'a2_praet', level:'A2', title:'الماضي البسيط Präteritum (sein, haben & Modalverben)',
+        summary:'في المحادثة نفضل Präteritum للأفعال: sein, haben والأفعال الناقصة (Modalverben).',
+        formula:'sein → war  |  haben → hatte  |  können → konnte  |  müssen → musste',
+        table:{ headers:['الضمير','sein','haben','können','müssen'],
+          rows:[
+            ['ich / er / sie / es','war','hatte','konnte','musste'],
+            ['du','warst','hattest','konntest','musstest'],
+            ['wir / sie / Sie','waren','hatten','konnten','mussten'],
+            ['ihr','wart','hattet','konntet','musstet']
+          ]},
+        examples:[
+          { de:'Gestern <span class="text-blue-600 font-black">war</span> ich sehr müde.', ar:'أمس كنتُ متعباً جداً.', plain:'Gestern war ich sehr müde.' },
+          { de:'Wir <span class="text-blue-600 font-black">hatten</span> keine Zeit.', ar:'لم يكن لدينا وقت.', plain:'Wir hatten keine Zeit.' },
+          { de:'Ich <span class="text-blue-600 font-black">konnte</span> leider nicht kommen.', ar:'للأسف لم أستطع الحضور.', plain:'Ich konnte leider nicht kommen.' },
+          { de:'Er <span class="text-blue-600 font-black">musste</span> lange arbeiten.', ar:'اضطر للعمل طويلاً.', plain:'Er musste lange arbeiten.' }
+        ],
+        mistakes:[
+          { w:'Ich müssete arbeiten.', c:'Ich musste arbeiten.', why:'في الماضي البسيط Präteritum تسقط النقطتان (Umlaut) من müssen و können و dürfen!' }
+        ],
+        quiz:[
+          { q:'Als Kind ___ ich sehr gern Fußball spielen.', opts:['wollte','will','gewollt'], ok:0, exp:'مع الضمير ich نستخدم wollte.' },
+          { q:'Wir ___ gestern ein tolles Frühstück.', opts:['haben','hatten','hätten'], ok:1, exp:'الماضي البسيط لـ haben مع wir هو hatten.' },
+          { q:'___ du gestern ins Kino gehen?', opts:['Konntest','Könntest','Kannst'], ok:0, exp:'الماضي البسيط لـ können مع du بدون أوملاوت هو konntest.' }
+        ]
+      },
+      {
+        id:'a2_neben', level:'A2', title:'الجمل الجانبية (weil, dass, wenn, obwohl)',
+        summary:'قاعدة ذهبية: بعد روابط Nebensatz يذهب الفعل المصرّف إلى نهاية الجملة!',
+        formula:'Hauptsatz, [weil / dass / wenn / obwohl] + Subjekt + ... + Verb (النهاية)',
+        table:{ headers:['الرابط','المعنى','الاستخدام'],
+          rows:[
+            ['weil','لأن','توضيح السبب (جواب Warum?)'],
+            ['dass','أنّ','نقل الكلام أو الرأي (Ich glaube, dass...)'],
+            ['wenn','إذا / عندما','شرط أو تكرار'],
+            ['obwohl','رغم أنّ','تناقض غير متوقع']
+          ]},
+        examples:[
+          { de:'Ich lerne Deutsch, <span class="text-purple-600 font-black">weil</span> ich in Deutschland arbeiten <span class="text-blue-600 font-black">möchte</span>.', ar:'أتعلم الألمانية لأنني أريد العمل في ألمانيا.', plain:'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.' },
+          { de:'Ich denke, <span class="text-purple-600 font-black">dass</span> diese Regel einfach <span class="text-blue-600 font-black">ist</span>.', ar:'أعتقد أن هذه القاعدة سهلة.', plain:'Ich denke, dass diese Regel einfach ist.' },
+          { de:'<span class="text-purple-600 font-black">Obwohl</span> es regnet, gehen wir spazieren.', ar:'رغم أنها تمطر، نذهب للمشي.', plain:'Obwohl es regnet, gehen wir spazieren.' }
+        ],
+        mistakes:[
+          { w:'Ich bleibe zu Hause, weil ich bin krank.', c:'Ich bleibe zu Hause, weil ich krank bin.', why:'لا تبقِ الفعل في الموقع الثاني بعد weil! ارسله إلى آخر الجملة.' }
+        ],
+        quiz:[
+          { q:'Er kommt nicht, weil er heute keine Zeit ___.', opts:['hat','habe','hatte nicht'], ok:0, exp:'الفعل hat يذهب لآخر الجملة بعد weil.' },
+          { q:'Ich hoffe, ___ wir uns bald sehen.', opts:['weil','dass','obwohl'], ok:1, exp:'لربط جملة التمني/الرأي نستخدم dass.' },
+          { q:'___ er müde ist, lernt er weiter.', opts:['Weil','Dass','Obwohl'], ok:2, exp:'هناك تناقض بين التعب ومواصلة التعلم ← Obwohl.' }
+        ]
+      },
+      {
+        id:'a2_komp', level:'A2', title:'المقارنة والتفضيل (Komparativ & Superlativ)',
+        summary:'استخدام als للمقارنة و wie للتساوي، وأهم الصفات الشاذة.',
+        formula:'بسيط: so + Adjektiv + wie  |  مقارنة: Adjektiv+er + als  |  تفضيل: am + Adjektiv+sten',
+        table:{ headers:['الصفة','Komparativ','Superlativ'],
+          rows:[
+            ['gut (جيد)','besser','am besten'],
+            ['gern (بسرور)','lieber','am liebsten'],
+            ['viel (كثير)','mehr','am meisten'],
+            ['hoch (عالٍ)','höher','am höchsten']
+          ]},
+        examples:[
+          { de:'Der Zug ist <span class="text-blue-600 font-black">schneller als</span> der Bus.', ar:'القطار أسرع من الحافلة.', plain:'Der Zug ist schneller als der Bus.' },
+          { de:'Heute ist es <span class="text-emerald-600 font-black">so warm wie</span> gestern.', ar:'اليوم دافئ تماماً مثل أمس.', plain:'Heute ist es so warm wie gestern.' },
+          { de:'Am <span class="text-purple-600 font-black">liebsten</span> trinke ich Kaffee.', ar:'أكثر ما أحبه هو شرب القهوة.', plain:'Am liebsten trinke ich Kaffee.' }
+        ],
+        mistakes:[
+          { w:'Mein Auto ist schneller wie deins.', c:'Mein Auto ist schneller als deins.', why:'مع المقارنة (Komparativ) نستخدم als وليس wie!' }
+        ],
+        quiz:[
+          { q:'Deutsch ist für mich ___ als Englisch.', opts:['interessanter','interessant','am interessantesten'], ok:0, exp:'وجود als يقتضي صيغة Komparativ ← interessanter.' },
+          { q:'Was ist der Superlativ von "gut"؟', opts:['am gutesten','am besten','besser'], ok:1, exp:'الصفة gut شاذة: gut → besser → am besten.' },
+          { q:'Sie spricht so gut Deutsch ___ eine Muttersprachlerin.', opts:['als','wie','denn'], ok:1, exp:'مع التساوي (so ... wie) نستخدم wie.' }
+        ]
+      },
+      {
+        id:'a2_trenn', level:'A2', title:'الأفعال المنفصلة وغير المنفصلة',
+        summary:'فهم السوابق المنفصلة (Satzklammer) وغير المنفصلة مع التركيز على نبر الصوت.',
+        formula:'المنفصلة: نبر على السابِقة (áufstehen) → تُفصل لآخر الجملة!',
+        table:{ headers:['النوع','السوابق','مثال','الجملة'],
+          rows:[
+            ['منفصلة (trennbar)','ab-, an-, auf-, aus-, ein-, mit-, vor-, zurück-','einkaufen','Ich kaufe heute ein.'],
+            ['غير منفصلة','be-, emp-, ent-, er-, ge-, miss-, ver-, zer-','bezahlen','Ich bezahle die Rechnung.']
+          ]},
+        examples:[
+          { de:'Der Zug <span class="text-blue-600 font-black">fährt</span> um 8 Uhr <span class="text-rose-600 font-black">ab</span>.', ar:'القطار يغادر الساعة 8.', plain:'Der Zug fährt um 8 Uhr ab.' },
+          { de:'Ich <span class="text-blue-600 font-black">rufe</span> dich morgen <span class="text-rose-600 font-black">an</span>.', ar:'سأتصل بك غداً.', plain:'Ich rufe dich morgen an.' },
+          { de:'Wir <span class="text-blue-600 font-black">besuchen</span> unsere Freunde.', ar:'نزور أصدقاءنا. (غير منفصل)', plain:'Wir besuchen unsere Freunde.' }
+        ],
+        mistakes:[
+          { w:'Ich anrufe dich heute Abend.', c:'Ich rufe dich heute Abend an.', why:'في الجملة الرئيسية العادية، السابِقة المنفصلة an- يجب أن تنتقل لآخر الجملة.' }
+        ],
+        quiz:[
+          { q:'Er ___ das Fenster bitte ___. (aufmachen)', opts:['macht ... auf','aufmacht','machen ... auf'], ok:0, exp:'aufmachen فعل منفصل ← macht في الموقع الثاني و auf في النهاية.' },
+          { q:'أي فعل من التالي غير منفصل؟', opts:['einkaufen','erklären','aufstehen'], ok:1, exp:'السابقة er- دائماً غير منفصلة.' },
+          { q:'Wir ___ euch gern ___! (einladen)', opts:['laden ... ein','einladen','ladet ... ein'], ok:0, exp:'einladen ينفصل إلى laden ... ein.' }
+        ]
+      },
+      {
+        id:'a2_refl', level:'A2', title:'الأفعال الانعكاسية (Akkusativ vs Dativ)',
+        summary:'متى نقول mich/dich ومتى نقول mir/dir مع الأفعال الانعكاسية.',
+        formula:'بلا مفعول به آخر → Akkusativ (mich/dich) | مع مفعول به آخر → Dativ (mir/dir)',
+        table:{ headers:['الضمير','Akkusativ','Dativ'],
+          rows:[
+            ['ich','mich','mir'],
+            ['du','dich','dir'],
+            ['er / sie / es','sich','sich'],
+            ['wir / ihr','uns / euch','uns / euch']
+          ]},
+        examples:[
+          { de:'Ich wasche <span class="text-rose-600 font-black">mich</span>.', ar:'أنا أغتسل. (بلا مفعول آخر)', plain:'Ich wasche mich.' },
+          { de:'Ich wasche <span class="text-amber-600 font-black">mir</span> die Hände.', ar:'أنا أغسل يديّ. (die Hände مفعول Akk!)', plain:'Ich wasche mir die Hände.' },
+          { de:'Wir freuen <span class="text-rose-600 font-black">uns</span> auf das Wochenende.', ar:'نحن متحمسون لعطلة نهاية الأسبوع.', plain:'Wir freuen uns auf das Wochenende.' }
+        ],
+        mistakes:[
+          { w:'Ich putze mich die Zähne.', c:'Ich putze mir die Zähne.', why:'وجود مفعول به (die Zähne) يحوّل الضمير الانعكاسي إلى Dativ ← mir.' }
+        ],
+        quiz:[
+          { q:'Ich ziehe ___ eine warme Jacke an.', opts:['mich','mir','sich'], ok:1, exp:'لأن eine warme Jacke هي المفعول Akk، يصبح الضمير الانعكاسي Dativ ← mir.' },
+          { q:'Du interessierst ___ für Musik.', opts:['dich','dir','mich'], ok:0, exp:'sich interessieren für يأخذ Akkusativ ← dich.' },
+          { q:'Er wäscht ___ das Gesicht.', opts:['ihn','sich','mir'], ok:1, exp:'مع er/sie/es الضمير الانعكاسي دائماً sich.' }
+        ]
+      },
+
+      // ====== B1 LESSONS (7) ======
+      {
+        id:'b1_rel', level:'B1', title:'الجمل الموصولة (Relativsätze)',
+        summary:'كيف تربط جملتين بوصف اسم معين باستخدام ضمير الوصل المطابق للجنس والحالة.',
+        formula:'Nomen, + [Relativpronomen (Nom/Akk/Dat)] + ... + Verb (النهاية)',
+        table:{ headers:['الحالة','Maskulin','Feminin','Neutrum','Plural'],
+          rows:[
+            ['Nominativ','der','die','das','die'],
+            ['Akkusativ','den','die','das','die'],
+            ['Dativ','dem','der','dem','denen']
+          ]},
+        examples:[
+          { de:'Das ist der Mann, <span class="text-blue-600 font-black">der</span> mir geholfen hat.', ar:'هذا الرجل الذي ساعدني. (فاعل → der)', plain:'Das ist der Mann, der mir geholfen hat.' },
+          { de:'Das Buch, <span class="text-rose-600 font-black">das</span> ich lese, ist spannend.', ar:'الكتاب الذي أقرأه مشوق. (مفعول → das)', plain:'Das Buch, das ich lese, ist spannend.' },
+          { de:'Die Freunde, <span class="text-amber-600 font-black">denen</span> ich schreibe, wohnen in Köln.', ar:'الأصدقاء الذين أكتب لهم يعيشون في كولن. (Dativ Plural → denen!)', plain:'Die Freunde, denen ich schreibe, wohnen in Köln.' }
+        ],
+        mistakes:[
+          { w:'Die Frau, mit die ich spreche.', c:'Die Frau, mit der ich spreche.', why:'حرف الجر mit يتطلب Dativ ← mit der.' }
+        ],
+        quiz:[
+          { q:'Der Film, ___ wir gestern gesehen haben, war toll.', opts:['der','den','dem'], ok:1, exp:'Film مذكر وموقعه في الجملة الموصولة مفعول به (Akk) ← den.' },
+          { q:'Die Kollegin, ___ ich das Dokument gebe, ist sehr nett.', opts:['die','der','denen'], ok:1, exp:'geben يأخذ Dativ مع المؤنث ← der.' },
+          { q:'Die Leute, mit ___ wir reisen, sind freundlich.', opts:['die','den','denen'], ok:2, exp:'جمع مع Dativ بعد mit يصبح denen.' }
+        ]
+      },
+      {
+        id:'b1_gen', level:'B1', title:'حالة الإضافة (Genitiv & Präpositionen)',
+        summary:'إضافة الملكية وحروف الجر B1 الشهيرة: wegen, trotz, während, statt.',
+        formula:'des + Nomen(-s/-es) | der (مؤنث/جمع)  •  wegen / trotz / während + Genitiv',
+        table:{ headers:['الجنس','المحدد','نهاية الاسم','مثال'],
+          rows:[
+            ['Maskulin (der)','des / eines','-s / -es','wegen des Regens'],
+            ['Neutrum (das)','des / eines','-s / -es','trotz des Problems'],
+            ['Feminin (die)','der / einer','—','während der Arbeit'],
+            ['Plural (die)','der / —','—','statt der Bücher']
+          ]},
+        examples:[
+          { de:'<span class="text-purple-600 font-black">Wegen des Regens</span> bleiben wir zu Hause.', ar:'بسبب المطر نبقى في المنزل.', plain:'Wegen des Regens bleiben wir zu Hause.' },
+          { de:'<span class="text-purple-600 font-black">Trotz der Kälte</span> joggt er im Park.', ar:'رغم البرد يركض في الحديقة.', plain:'Trotz der Kälte joggt er im Park.' },
+          { de:'Das Auto <span class="text-purple-600 font-black">meines Vaters</span> ist neu.', ar:'سيارة أبي جديدة.', plain:'Das Auto meines Vaters ist neu.' }
+        ],
+        mistakes:[
+          { w:'Wegen dem Wetter gehe ich nicht.', c:'Wegen des Wetters gehe ich nicht.', why:'في المستوى B1 والكتابة الرسمية، wegen تتطلب Genitiv ← des Wetters.' }
+        ],
+        quiz:[
+          { q:'___ des starken Verkehrs kam ich zu spät.', opts:['Wegen','Mit','Für'], ok:0, exp:'السبب مع Genitiv ← Wegen des starken Verkehrs.' },
+          { q:'Während ___ Pause trinken wir Tee.', opts:['die','der','dem'], ok:1, exp:'Pause مؤنث، وفي Genitiv تصبح der.' },
+          { q:'Das Zimmer ___ Kindes ist aufgeräumt.', opts:['des','dem','den'], ok:0, exp:'Kind محايد ← des Kindes.' }
+        ]
+      },
+      {
+        id:'b1_passiv', level:'B1', title:'المبني للمجهول (Passiv Präsens & Präteritum)',
+        summary:'التركيز على الفعل والحدث نفسه باستخدام werden + Partizip II.',
+        formula:'Präsens: werden + Partizip II  |  Präteritum: wurden + Partizip II',
+        table:{ headers:['الزمن','التصريف','مثال','المعنى'],
+          rows:[
+            ['Präsens','wird / werden + P.II','Das Auto wird repariert.','السيارة تُصلَح الآن.'],
+            ['Präteritum','wurde / wurden + P.II','Das Haus wurde gebaut.','بُنيَ المنزل.'],
+            ['الفاعل','von (شخص) / durch (وسيلة)','von dem Arzt / durch Regen','بواسطة الطبيب / بسبب المطر']
+          ]},
+        examples:[
+          { de:'Hier <span class="text-blue-600 font-black">wird</span> Deutsch <span class="text-purple-600 font-black">gesprochen</span>.', ar:'هنا يُتحدث بالألمانية.', plain:'Hier wird Deutsch gesprochen.' },
+          { de:'Die E-Mail <span class="text-blue-600 font-black">wurde</span> gestern <span class="text-purple-600 font-black">geschickt</span>.', ar:'أُرسِلَ البريد الإلكتروني أمس.', plain:'Die E-Mail wurde gestern geschickt.' },
+          { de:'Der Patient <span class="text-blue-600 font-black">wird</span> von der Ärztin <span class="text-purple-600 font-black">untersucht</span>.', ar:'المريض يُفحَص من قِبل الطبيبة.', plain:'Der Patient wird von der Ärztin untersucht.' }
+        ],
+        mistakes:[
+          { w:'Das Brot ist jeden Tag gebacken.', c:'Das Brot wird jeden Tag gebacken.', why:'للمبني للمجهول العملي (Vorgangspassiv) نستخدم werden وليس sein.' }
+        ],
+        quiz:[
+          { q:'In Deutschland ___ viele Autos produziert.', opts:['wird','werden','sind'], ok:1, exp:'Autos جمع ← الفعل werden.' },
+          { q:'Die Rechnung ___ schon bezahlt.', opts:['wurde','worden','wirdst'], ok:0, exp:'في الماضي البسيط للمفرد ← wurde.' },
+          { q:'لذكر الشخص المنفذ في جملة Passiv نستخدم:', opts:['von + Dativ','mit + Akk','aus + Dativ'], ok:0, exp:'von + Dativ يُستخدم مع الأشخاص والجهات.' }
+        ]
+      },
+      {
+        id:'b1_konj2', level:'B1', title:'الشرط والتمني والأدب (Konjunktiv II)',
+        summary:'التعبير عن التمني غير الواقعي والطلبات المهذبة والنصائح.',
+        formula:'würde + Inf.  |  hätte, wäre, könnte, sollte, müsste',
+        table:{ headers:['الفعل','Konjunktiv II','الاستخدام'],
+          rows:[
+            ['sein / haben','wäre / hätte','لو كنتُ / لو كان لدي'],
+            ['können','könnte','طلب مهذب جداً'],
+            ['sollen','sollte','نصيحة واقتراح'],
+            ['أفعال أخرى','würde + Infinitiv','تمني أو افتراض']
+          ]},
+        examples:[
+          { de:'<span class="text-purple-600 font-black">Könnten</span> Sie das bitte wiederholen?', ar:'هل يمكنك تكرار ذلك من فضلك؟', plain:'Könnten Sie das bitte wiederholen?' },
+          { de:'Wenn ich mehr Zeit <span class="text-purple-600 font-black">hätte</span>, <span class="text-blue-600 font-black">würde</span> ich mehr reisen.', ar:'لو كان لدي وقت أكثر لسافرت أكثر.', plain:'Wenn ich mehr Zeit hätte, würde ich mehr reisen.' },
+          { de:'Du <span class="text-emerald-600 font-black">solltest</span> früher schlafen gehen.', ar:'ينبغي أن تنام أبكر. (نصيحة)', plain:'Du solltest früher schlafen gehen.' }
+        ],
+        mistakes:[
+          { w:'Wenn ich wäre reich, würde ich ein Haus kaufen.', c:'Wenn ich reich wäre, würde ich ein Haus kaufen.', why:'في جملة wenn يبقى الفعل المصرّف (wäre) في آخر الجملة!' }
+        ],
+        quiz:[
+          { q:'Ich ___ gern ein Glas Wasser. (مهذب)', opts:['hätte','habe','hatte'], ok:0, exp:'hätte gern صيغة طلب مهذبة جداً.' },
+          { q:'Wenn es nicht regnen würde, ___ wir spazieren gehen.', opts:['würden','werden','waren'], ok:0, exp:'جواب الشرط مع wir ← würden.' },
+          { q:'Du siehst müde aus. Du ___ eine Pause machen.', opts:['musst','solltest','warst'], ok:1, exp:'لتقديم نصيحة لطيفة نستخدم solltest.' }
+        ]
+      },
+      {
+        id:'b1_infzu', level:'B1', title:'المصدر مع zu و um...zu / statt...zu / ohne...zu',
+        summary:'ربط الأفعال والمقاصد بأسلوب ألماني أصيل وطبيعي.',
+        formula:'um ... zu + Infinitiv (لكي) | ohne ... zu (بدون أن) | statt ... zu (بدلاً من أن)',
+        table:{ headers:['التركيبة','المعنى','مثال'],
+          rows:[
+            ['zu + Inf.','أن (بعد أفعال التخطيط/الرأي)','Ich versuche, pünktlich zu kommen.'],
+            ['um ... zu','لكي (هدف، نفس الفاعل)','Ich lerne, um eine Arbeit zu finden.'],
+            ['ohne ... zu','دون أن','Er ging, ohne ein Wort zu sagen.'],
+            ['statt ... zu','بدلاً من أن','Statt zu lernen, spielt er.']
+          ]},
+        examples:[
+          { de:'Ich habe keine Lust, heute <span class="text-blue-600 font-black">zu kochen</span>.', ar:'ليست لدي رغبة في الطبخ اليوم.', plain:'Ich habe keine Lust, heute zu kochen.' },
+          { de:'Sie spart Geld, <span class="text-purple-600 font-black">um</span> ein Auto <span class="text-blue-600 font-black">zu kaufen</span>.', ar:'تدّخر المال لكي تشتري سيارة.', plain:'Sie spart Geld, um ein Auto zu kaufen.' },
+          { de:'Mit den منفصلة: Ich plane, dich <span class="text-rose-600 font-black">anzurufen</span>.', ar:'أخطط للاتصال بك. (zu تدخل في المنتصف!)', plain:'Ich plane, dich anzurufen.' }
+        ],
+        mistakes:[
+          { w:'Ich lerne Deutsch, um ich in Berlin arbeiten.', c:'Ich lerne Deutsch, um in Berlin zu arbeiten.', why:'بعد um ... zu لا نضع فاعلاً (ich)! إذا اختلف الفاعل نستخدم damit.' }
+        ],
+        quiz:[
+          { q:'Er liest die Zeitung, ___ informiert zu sein.', opts:['um','ohne','statt'], ok:0, exp:'الهدف والغاية ← um ... zu.' },
+          { q:'مع الفعل المنفصل "aufstehen" كيف يُكتب مع zu؟', opts:['zu aufstehen','aufzustehen','aufstehen zu'], ok:1, exp:'توضع zu بين السابقة المنفصلة وجذر الفعل ← aufzustehen.' },
+          { q:'Er hat das Zimmer verlassen, ___ das Licht auszumachen.', opts:['um','ohne','weil'], ok:1, exp:'غادر دون أن يطفئ النور ← ohne ... zu.' }
+        ]
+      },
+      {
+        id:'b1_plusq', level:'B1', title:'الماضي الأسبق Plusquamperfekt والروابط الزمنية',
+        summary:'ترتيب حدثين في الماضي بدقة باستخدام nachdem, bevor, als, während.',
+        formula:'nachdem + Plusquamperfekt (hatte/war + P.II) , Präteritum/Perfekt',
+        table:{ headers:['الرابط','المعنى','الزمن النموذجي'],
+          rows:[
+            ['nachdem','بعد أن','حدث أقدم (Plusquamperfekt) → حدث أحدث'],
+            ['bevor','قبل أن','حدث أحدث ثم الأقدم'],
+            ['als','عندما (مرة واحدة بالماضي)','Als ich Kind war...'],
+            ['wenn','عندما (تكرار / حاضر ومستقبل)','Immer wenn ich Zeit habe...']
+          ]},
+        examples:[
+          { de:'<span class="text-purple-600 font-black">Nachdem</span> ich gegessen <span class="text-blue-600 font-black">hatte</span>, trank ich Kaffee.', ar:'بعد أن أكلتُ، شربتُ القهوة.', plain:'Nachdem ich gegessen hatte, trank ich Kaffee.' },
+          { de:'<span class="text-purple-600 font-black">Als</span> ich 18 Jahre alt war, zog ich um.', ar:'عندما كنت في الـ 18، انتقلت.', plain:'Als ich 18 Jahre alt war, zog ich um.' },
+          { de:'<span class="text-purple-600 font-black">Bevor</span> du gehst, ruf mich an!', ar:'قبل أن تذهب، اتصل بي!', plain:'Bevor du gehst, ruf mich an!' }
+        ],
+        mistakes:[
+          { w:'Wenn ich Kind war, spielte ich im Park.', c:'Als ich Kind war, spielte ich im Park.', why:'لحدث واحد أو فترة ماضية واحدة نستخدم als وليس wenn.' }
+        ],
+        quiz:[
+          { q:'Nachdem er die Arbeit beendet ___, ging er nach Hause.', opts:['hatte','hat','war'], ok:0, exp:'الحدث الأسبق مع beenden يأخذ hatte + P.II.' },
+          { q:'___ ich nach Deutschland kam, sprach ich wenig Deutsch.', opts:['Als','Wenn','Ob'], ok:0, exp:'حدث وقع مرة واحدة في الماضي ← Als.' },
+          { q:'___ wir essen, waschen wir uns die Hände.', opts:['Nachdem','Bevor','Als'], ok:1, exp:'نغسل اليدين قبل الأكل ← Bevor.' }
+        ]
+      },
+      {
+        id:'b1_adj', level:'B1', title:'تصريف الصفات (Adjektivdeklination)',
+        summary:'دليل مبسط للنهايات (-e, -en, -er, -es) مع أداة معرفة أو نكرة أو بدون أداة.',
+        formula:'كلما كانت الأداة ضعيفة (ein/لا توجد)، تحمل الصفة علامة الجنس!',
+        table:{ headers:['الحالة','مع der/die/das','مع ein/kein/mein','بدون أداة (Nullartikel)'],
+          rows:[
+            ['Nom. Mask.','der gut<span class="text-blue-600 font-black">e</span> Mann','ein gut<span class="text-blue-600 font-black">er</span> Mann','gut<span class="text-blue-600 font-black">er</span> Kaffee'],
+            ['Nom. Fem.','die gut<span class="text-rose-600 font-black">e</span> Frau','eine gut<span class="text-rose-600 font-black">e</span> Frau','gut<span class="text-rose-600 font-black">e</span> Musik'],
+            ['Nom. Neut.','das gut<span class="text-emerald-600 font-black">e</span> Kind','ein gut<span class="text-emerald-600 font-black">es</span> Kind','gut<span class="text-emerald-600 font-black">es</span> Brot'],
+            ['Akk. Mask.','den gut<span class="text-blue-600 font-black">en</span> Mann','einen gut<span class="text-blue-600 font-black">en</span> Mann','gut<span class="text-blue-600 font-black">en</span> Tee'],
+            ['Dativ (الكل!)','dem/der/den -<span class="text-amber-600 font-black">en</span>','einem/einer -<span class="text-amber-600 font-black">en</span>','—']
+          ]},
+        examples:[
+          { de:'Ich kaufe den <span class="text-blue-600 font-black">neuen</span> Laptop.', ar:'أشتري الحاسوب الجديد. (Akk. Mask.)', plain:'Ich kaufe den neuen Laptop.' },
+          { de:'Das ist eine <span class="text-rose-600 font-black">schöne</span> Wohnung.', ar:'هذه شقة جميلة.', plain:'Das ist eine schöne Wohnung.' },
+          { de:'Wir helfen dem <span class="text-amber-600 font-black">alten</span> Mann.', ar:'نساعد الرجل المسن. (Dativ → -en دائماً!)', plain:'Wir helfen dem alten Mann.' }
+        ],
+        mistakes:[
+          { w:'Ich trinke ein heißer Kaffee.', c:'Ich trinke einen heißen Kaffee.', why:'Kaffee مذكر ومفعول به (Akkusativ) ← einen heißen Kaffee.' }
+        ],
+        quiz:[
+          { q:'Das ist ein ___ Film! (مذكر Nom.)', opts:['guter','guten','gute'], ok:0, exp:'بعد ein في المذكر Nom تحمل الصفة النهاية -er ← guter.' },
+          { q:'Sie wohnt in einem ___ Haus.', opts:['großen','großes','große'], ok:0, exp:'في حالة Dativ مع أداة التعريف أو النكرة تكون النهاية دائماً -en!' },
+          { q:'Ich suche eine ___ Wohnung.', opts:['kleiner','kleine','kleines'], ok:1, exp:'Wohnung مؤنث ← eine kleine Wohnung.' }
+        ]
+      }
+    ];
+
+    const SATZBAU_TASKS = [
+      { level:'A2', rule:'V2-Regel', ar:'غداً أسافر إلى ميونخ بالقطار.', words:['Morgen','fahre','ich','mit dem Zug','nach München.'], hint:'الزمن أولاً ثم الفعل مباشرة في الموقع 2!' },
+      { level:'A2', rule:'Wechselpräposition (Wohin?)', ar:'أضع الكتاب على الطاولة.', words:['Ich','lege','das Buch','auf','den Tisch.'], hint:'حركة واتجاه ← auf den Tisch' },
+      { level:'A2', rule:'Perfekt (Satzklammer)', ar:'تعلمتُ أمس ألمانية جديدة.', words:['Ich','habe','gestern','neue Wörter','gelernt.'], hint:'haben في الموقع 2 و Partizip II في النهاية.' },
+      { level:'A2', rule:'Nebensatz (weil)', ar:'أنا متعب لأنني عملتُ كثيراً.', words:['Ich','bin','müde,','weil','ich','viel','gearbeitet habe.'], hint:'بعد weil يذهب الفعل المصرّف إلى النهاية.' },
+      { level:'A2', rule:'Trennbares Verb', ar:'أنهض كل يوم الساعة السابعة.', words:['Ich','stehe','jeden Tag','um sieben Uhr','auf.'], hint:'auf في آخر الجملة.' },
+      { level:'A2', rule:'Modalverb', ar:'أريد أن أشتري سيارة جديدة.', words:['Ich','möchte','ein neues Auto','kaufen.'], hint:'المصدر في آخر الجملة.' },
+      { level:'A2', rule:'Komparativ', ar:'القطار أسرع من الحافلة.', words:['Der Zug','ist','schneller','als','der Bus.'], hint:'schneller als ...' },
+      { level:'A2', rule:'Reflexives Verb (Dativ)', ar:'أنا أغسل يديّ.', words:['Ich','wasche','mir','die Hände.'], hint:'وجود die Hände يجعل الضمير mir.' },
+      { level:'B1', rule:'TEKAMOLO', ar:'يسافر اليوم بسبب العمل بسرعة إلى برلين.', words:['Er','fährt','heute','wegen der Arbeit','schnell','nach Berlin.'], hint:'الترتيب: زمن → سبب → كيفية → مكان' },
+      { level:'B1', rule:'Relativsatz', ar:'الرجل الذي ساعدني لطيف.', words:['Der Mann,','der','mir','geholfen hat,','ist nett.'], hint:'الجملة الموصولة بين فاصلتين.' },
+      { level:'B1', rule:'Genitiv (trotz)', ar:'رغم البرد نخرج للمشي.', words:['Trotz','der Kälte','gehen','wir','spazieren.'], hint:'Trotz der Kälte في الموقع الأول ثم الفعل.' },
+      { level:'B1', rule:'Passiv Präteritum', ar:'بُنيت المدرسة العام الماضي.', words:['Die Schule','wurde','letztes Jahr','gebaut.'], hint:'wurde في الموقع الثاني و gebaut في النهاية.' },
+      { level:'B1', rule:'Konjunktiv II', ar:'لو كان لدي مال لسافرت.', words:['Wenn','ich','Geld hätte,','würde','ich','reisen.'], hint:'بعد الفاصلة يأتي würde مباشرة.' },
+      { level:'B1', rule:'Infinitiv mit um...zu', ar:'أتعلم لأجد عملاً جيداً.', words:['Ich','lerne,','um','eine gute Arbeit','zu finden.'], hint:'um ... zu finden.' },
+      { level:'B1', rule:'Plusquamperfekt (nachdem)', ar:'بعد أن قرأ العقد، وقّعه.', words:['Nachdem','er','den Vertrag','gelesen hatte,','unterschrieb er.'], hint:'hatte في آخر الجملة الأولى.' },
+      { level:'B1', rule:'Adjektivdeklination', ar:'نساعد الرجل المسن.', words:['Wir','helfen','dem','alten','Mann.'], hint:'helfen يأخذ Dativ ← dem alten Mann.' }
+    ];
+
+    const VOCAB_CATEGORIES = [
+      { id:'all', label:'الكل' },
+      { id:'arbeit', label:'العمل' },
+      { id:'reisen', label:'السفر' },
+      { id:'gesundheit', label:'الصحة' },
+      { id:'wohnen', label:'السكن' },
+      { id:'umwelt', label:'البيئة والمجتمع' },
+      { id:'konnektoren', label:'الروابط' }
+    ];
+
+    const VOCAB_DATA = [
+      // Arbeit (10)
+      { id:'w1', level:'A2', cat:'arbeit', art:'der', de:'Beruf', info:'Pl. Berufe', ipa:'/bəˈʁuːf/', ar:'المهنة', ex:'Was sind Sie von Beruf?' },
+      { id:'w2', level:'A2', cat:'arbeit', art:'die', de:'Erfahrung', info:'Pl. Erfahrungen', ipa:'/ɛɐ̯ˈfaːʁʊŋ/', ar:'الخبرة', ex:'Ich habe zwei Jahre Erfahrung.' },
+      { id:'w3', level:'B1', cat:'arbeit', art:'die', de:'Bewerbung', info:'Pl. Bewerbungen', ipa:'/bəˈvɛʁbʊŋ/', ar:'طلب التوظيف', ex:'Meine Bewerbung ist fertig.' },
+      { id:'w4', level:'B1', cat:'arbeit', art:'das', de:'Vorstellungsgespräch', info:'Pl. -e', ipa:'/ˈfoːɐ̯ʃtɛlʊŋsɡəˌʃpʁɛːç/', ar:'مقابلة العمل', ex:'Morgen habe ich ein Vorstellungsgespräch.' },
+      { id:'w5', level:'B1', cat:'arbeit', art:'der', de:'Vertrag', info:'Pl. Verträge', ipa:'/fɛɐ̯ˈtʁaːk/', ar:'العقد', ex:'Ich habe den Vertrag unterschrieben.' },
+      { id:'w6', level:'A2', cat:'arbeit', art:'das', de:'Gehalt', info:'Pl. Gehälter', ipa:'/ɡəˈhalt/', ar:'الراتب', ex:'Das Gehalt ist fair.' },
+      { id:'w7', level:'B1', cat:'arbeit', art:'', de:'kündigen', info:'kündigte · hat gekündigt', ipa:'/ˈkʏndɪɡn̩/', ar:'يستقيل / ينهي عقداً', ex:'Er möchte seinen Job kündigen.' },
+      { id:'w8', level:'B1', cat:'arbeit', art:'die', de:'Fähigkeit', info:'Pl. Fähigkeiten', ipa:'/ˈfɛːɪçkaɪt/', ar:'المهارة / القدرة', ex:'Teamarbeit ist eine wichtige Fähigkeit.' },
+      { id:'w9', level:'A2', cat:'arbeit', art:'der', de:'Kollege', info:'Pl. Kollegen', ipa:'/kɔˈleːɡə/', ar:'الزميل', ex:'Mein Kollege hilft mir oft.' },
+      { id:'w10', level:'B1', cat:'arbeit', art:'die', de:'Abteilung', info:'Pl. Abteilungen', ipa:'/apˈtaɪlʊŋ/', ar:'القسم / الإدارة', ex:'Ich arbeite in der IT-Abteilung.' },
+
+      // Reisen (10)
+      { id:'w11', level:'A2', cat:'reisen', art:'die', de:'Verspätung', info:'Pl. Verspätungen', ipa:'/fɛɐ̯ˈʃpɛːtʊŋ/', ar:'التأخير', ex:'Der Zug hat 15 Minuten Verspätung.' },
+      { id:'w12', level:'A2', cat:'reisen', art:'das', de:'Gepäck', info:'(مفرد فقط)', ipa:'/ɡəˈpɛk/', ar:'الأمتعة', ex:'Mein Gepäck ist zu schwer.' },
+      { id:'w13', level:'B1', cat:'reisen', art:'die', de:'Verbindung', info:'Pl. Verbindungen', ipa:'/fɛɐ̯ˈbɪndʊŋ/', ar:'المواصلات / الربط', ex:'Diese Verbindung ist sehr schnell.' },
+      { id:'w14', level:'A2', cat:'reisen', art:'der', de:'Anschluss', info:'Pl. Anschlüsse', ipa:'/ˈanʃlʊs/', ar:'القطار/الرحلة التالية', ex:'Ich habe meinen Anschluss verpasst.' },
+      { id:'w15', level:'A2', cat:'reisen', art:'', de:'umsteigen', info:'stieg um · ist umgestiegen', ipa:'/ˈʊmˌʃtaɪɡn̩/', ar:'يغيّر القطار/الحافلة', ex:'In Köln müssen wir umsteigen.' },
+      { id:'w16', level:'B1', cat:'reisen', art:'die', de:'Unterkunft', info:'Pl. Unterkünfte', ipa:'/ˈʊntɐkʊnft/', ar:'مكان الإقامة', ex:'Die Unterkunft liegt zentral.' },
+      { id:'w17', level:'A2', cat:'reisen', art:'die', de:'Sehenswürdigkeit', info:'Pl. -en', ipa:'/ˈzeːənsˌvʏʁdɪçkaɪt/', ar:'المعلم السياحي', ex:'Berlin hat viele Sehenswürdigkeiten.' },
+      { id:'w18', level:'B1', cat:'reisen', art:'die', de:'Entfernung', info:'Pl. Entfernungen', ipa:'/ɛntˈfɛʁnʊŋ/', ar:'المسافة', ex:'Die Entfernung beträgt zehn Kilometer.' },
+      { id:'w19', level:'A2', cat:'reisen', art:'der', de:'Ausflug', info:'Pl. Ausflüge', ipa:'/ˈaʊsfluːk/', ar:'الرحلة القصيرة', ex:'Wir machen einen Ausflug ans Meer.' },
+      { id:'w20', level:'B1', cat:'reisen', art:'', de:'stornieren', info:'stornierte · hat storniert', ipa:'/ʃtɔʁˈniːʁən/', ar:'يلغي حجزاً', ex:'Ich muss die Reise leider stornieren.' },
+
+      // Gesundheit (10)
+      { id:'w21', level:'A2', cat:'gesundheit', art:'die', de:'Erkältung', info:'Pl. Erkältungen', ipa:'/ɛɐ̯ˈkɛltʊŋ/', ar:'نزلة البرد', ex:'Ich habe eine starke Erkältung.' },
+      { id:'w22', level:'A2', cat:'gesundheit', art:'das', de:'Rezept', info:'Pl. Rezepte', ipa:'/ʁeˈtsɛpt/', ar:'الوصفة الطبية', ex:'Der Arzt schreibt mir ein Rezept.' },
+      { id:'w23', level:'A2', cat:'gesundheit', art:'der', de:'Schmerz', info:'Pl. Schmerzen', ipa:'/ʃmɛʁts/', ar:'الألم', ex:'Ich habe Rückenschmerzen.' },
+      { id:'w24', level:'B1', cat:'gesundheit', art:'die', de:'Untersuchung', info:'Pl. -en', ipa:'/ʊntɐˈzuːxʊŋ/', ar:'الفحص الطبي', ex:'Die Untersuchung dauert kurz.' },
+      { id:'w25', level:'A2', cat:'gesundheit', art:'das', de:'Fieber', info:'(مفرد فقط)', ipa:'/ˈfiːbɐ/', ar:'الحمى', ex:'Das Kind hat hohes Fieber.' },
+      { id:'w26', level:'B1', cat:'gesundheit', art:'die', de:'Ernährung', info:'(مفرد فقط)', ipa:'/ɛɐ̯ˈnɛːʁʊŋ/', ar:'التغذية', ex:'Gesunde Ernährung ist sehr wichtig.' },
+      { id:'w27', level:'B1', cat:'gesundheit', art:'der', de:'Stress', info:'(مفرد فقط)', ipa:'/ʃtʁɛs/', ar:'التوتر والضغط', ex:'Sport reduziert den Stress.' },
+      { id:'w28', level:'A2', cat:'gesundheit', art:'', de:'sich erholen', info:'erholte · hat erholt', ipa:'/ɛɐ̯ˈhoːlən/', ar:'يتعافى / يستريح', ex:'Ich muss mich am Wochenende erholen.' },
+      { id:'w29', level:'B1', cat:'gesundheit', art:'die', de:'Krankenkasse', info:'Pl. -n', ipa:'/ˈkʁaŋkn̩ˌkasə/', ar:'التأمين الصحي', ex:'Die Krankenkasse bezahlt das.' },
+      { id:'w30', level:'B1', cat:'gesundheit', art:'', de:'vermeiden', info:'vermied · hat vermieden', ipa:'/fɛɐ̯ˈmaɪdn̩/', ar:'يتجنب', ex:'Man sollte Zucker vermeiden.' },
+
+      // Wohnen (10)
+      { id:'w31', level:'A2', cat:'wohnen', art:'die', de:'Miete', info:'Pl. Mieten', ipa:'/ˈmiːtə/', ar:'الإيجار', ex:'Die Miete kostet 700 Euro.' },
+      { id:'w32', level:'A2', cat:'wohnen', art:'der', de:'Vermieter', info:'Pl. Vermieter', ipa:'/fɛɐ̯ˈmiːtɐ/', ar:'المؤجّر / صاحب البيت', ex:'Ich rufe den Vermieter an.' },
+      { id:'w33', level:'B1', cat:'wohnen', art:'die', de:'Nebenkosten', info:'(جمع فقط)', ipa:'/ˈneːbn̩ˌkɔstn̩/', ar:'المصاريف الجانبية', ex:'Wie hoch sind die Nebenkosten?' },
+      { id:'w34', level:'A2', cat:'wohnen', art:'die', de:'Heizung', info:'Pl. Heizungen', ipa:'/ˈhaɪtsʊŋ/', ar:'التدفئة', ex:'Die Heizung funktioniert nicht.' },
+      { id:'w35', level:'A2', cat:'wohnen', art:'der', de:'Nachbar', info:'Pl. Nachbarn', ipa:'/ˈnaxbaːɐ̯/', ar:'الجار', ex:'Unser Nachbar ist sehr freundlich.' },
+      { id:'w36', level:'A2', cat:'wohnen', art:'', de:'umziehen', info:'zog um · ist umgezogen', ipa:'/ˈʊmˌtsiːən/', ar:'ينتقل لمسكن جديد', ex:'Nächsten Monat ziehen wir um.' },
+      { id:'w37', level:'B1', cat:'wohnen', art:'die', de:'Kaution', info:'Pl. Kautionen', ipa:'/kaʊˈtsi̯oːn/', ar:'التأمين المالي للبيت', ex:'Die Kaution beträgt zwei Monatsmieten.' },
+      { id:'w38', level:'B1', cat:'wohnen', art:'die', de:'Einrichtung', info:'Pl. -en', ipa:'/ˈaɪnʁɪçtʊŋ/', ar:'الأثاث / التجهيز', ex:'Die Einrichtung ist modern.' },
+      { id:'w39', level:'A2', cat:'wohnen', art:'', de:'renovieren', info:'renovierte · hat renoviert', ipa:'/ʁenoˈviːʁən/', ar:'يرمم / يجدد', ex:'Wir renovieren die Küche.' },
+      { id:'w40', level:'B1', cat:'wohnen', art:'die', de:'Lage', info:'Pl. Lagen', ipa:'/ˈlaːɡə/', ar:'الموقع', ex:'Die Wohnung hat eine ruhige Lage.' },
+
+      // Umwelt & Gesellschaft (10)
+      { id:'w41', level:'B1', cat:'umwelt', art:'die', de:'Umwelt', info:'(مفرد فقط)', ipa:'/ˈʊmvɛlt/', ar:'البيئة', ex:'Wir müssen die Umwelt schützen.' },
+      { id:'w42', level:'B1', cat:'umwelt', art:'der', de:'Klimawandel', info:'(مفرد فقط)', ipa:'/ˈkliːmaˌvandl̩/', ar:'تغيّر المناخ', ex:'Der Klimawandel ist ein globales Problem.' },
+      { id:'w43', level:'B1', cat:'umwelt', art:'der', de:'Müll', info:'(مفرد فقط)', ipa:'/mʏl/', ar:'النفايات', ex:'In Deutschland trennt man den Müll.' },
+      { id:'w44', level:'B1', cat:'umwelt', art:'die', de:'Gesellschaft', info:'Pl. -en', ipa:'/ɡəˈzɛlʃaft/', ar:'المجتمع', ex:'Bildung ist wichtig für die Gesellschaft.' },
+      { id:'w45', level:'B1', cat:'umwelt', art:'die', de:'Meinung', info:'Pl. Meinungen', ipa:'/ˈmaɪnʊŋ/', ar:'الرأي', ex:'Meiner Meinung nach ist das richtig.' },
+      { id:'w46', level:'B1', cat:'umwelt', art:'der', de:'Vorteil', info:'Pl. Vorteile', ipa:'/ˈfoːɐ̯taɪl/', ar:'الميزة / الإيجابية', ex:'Homeoffice hat viele Vorteile.' },
+      { id:'w47', level:'B1', cat:'umwelt', art:'der', de:'Nachteil', info:'Pl. Nachteile', ipa:'/ˈnaːxtaɪl/', ar:'العيب / السلبية', ex:'Jede Sache hat auch Nachteile.' },
+      { id:'w48', level:'B1', cat:'umwelt', art:'', de:'schützen', info:'schützte · hat geschützt', ipa:'/ˈʃʏtsn̩/', ar:'يحمي', ex:'Fahrradfahren schützt die Luft.' },
+      { id:'w49', level:'A2', cat:'umwelt', art:'die', de:'Nachricht', info:'Pl. Nachrichten', ipa:'/ˈnaːxʁɪçt/', ar:'الخبر / الرسالة', ex:'Ich sehe abends die Nachrichten.' },
+      { id:'w50', level:'B1', cat:'umwelt', art:'die', de:'Zukunft', info:'(مفرد فقط)', ipa:'/ˈtsuːkʊnft/', ar:'المستقبل', ex:'Ich blicke positiv in die Zukunft.' },
+
+      // Konnektoren & Ausdrücke (10)
+      { id:'w51', level:'A2', cat:'konnektoren', art:'', de:'deshalb', info:'Pos. 1 → Verb', ipa:'/ˈdɛshalp/', ar:'لذلك / لهذا', ex:'Es regnet, deshalb bleibe ich hier.' },
+      { id:'w52', level:'A2', cat:'konnektoren', art:'', de:'trotzdem', info:'Pos. 1 → Verb', ipa:'/ˈtʁɔtsdeːm/', ar:'رغم ذلك', ex:'Er ist müde, trotzdem lernt er.' },
+      { id:'w53', level:'B1', cat:'konnektoren', art:'', de:'obwohl', info:'Nebensatz', ipa:'/ɔpˈvoːl/', ar:'رغم أن', ex:'Obwohl es kalt ist, gehe ich raus.' },
+      { id:'w54', level:'B1', cat:'konnektoren', art:'', de:'einerseits ... andererseits', info:'تركيبة مزدوجة', ipa:'/ˈaɪnɐzaɪts/', ar:'من جهة ... ومن جهة أخرى', ex:'Einerseits ist es teuer, andererseits gut.' },
+      { id:'w55', level:'B1', cat:'konnektoren', art:'', de:'sowohl ... als auch', info:'تركيبة مزدوجة', ipa:'/zoˈvoːl/', ar:'سواء ... أو أيضاً', ex:'Sie spricht sowohl Deutsch als auch Englisch.' },
+      { id:'w56', level:'B1', cat:'konnektoren', art:'', de:'weder ... noch', info:'تركيبة مزدوجة', ipa:'/ˈveːdɐ/', ar:'لا ... ولا', ex:'Er trinkt weder Kaffee noch Tee.' },
+      { id:'w57', level:'B1', cat:'konnektoren', art:'', de:'außerdem', info:'Pos. 1 → Verb', ipa:'/ˈaʊsɐdeːm/', ar:'بالإضافة إلى ذلك', ex:'Außerdem habe ich noch eine Frage.' },
+      { id:'w58', level:'A2', cat:'konnektoren', art:'', de:'allerdings', info:'Pos. 1 → Verb', ipa:'/ˈalɐdɪŋs/', ar:'غير أن / لكن', ex:'Es ist schön, allerdings teuer.' },
+      { id:'w59', level:'B1', cat:'konnektoren', art:'', de:'nämlich', info:'يأتي بعد الفعل', ipa:'/ˈnɛːmlɪç/', ar:'لأنه / إذ إن', ex:'Ich komme nicht, ich bin nämlich krank.' },
+      { id:'w60', level:'B1', cat:'konnektoren', art:'', de:'zwar ... aber', info:'تركيبة مزدوجة', ipa:'/tsvaːɐ̯/', ar:'صحيح أن ... لكن', ex:'Es ist zwar weit, aber sehr ruhig.' }
+    ];
+
+    const DIALOGUES = [
+      { id:'d1', level:'A2', title:'في عيادة الطبيب', sub:'Beim Arzt', em:'🩺', lines:[
+        { sp:'الطبيب', av:'👨‍⚕️', de:'Guten Tag! Was fehlt Ihnen denn?', ipa:'/ˈɡuːtn̩ taːk! vas feːlt ˈiːnən dɛn?/', ar:'طاب يومك! ممّ تشكو؟', rule:'Dativ: Ihnen' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Ich habe seit gestern starke Kopfschmerzen und Fieber.', ipa:'/ɪç ˈhaːbə zaɪt ˈɡɛstɐn ˈʃtaʁkə ˈkɔpfʃmɛʁtsn̩ ʊnt ˈfiːbɐ./', ar:'أعاني منذ أمس من صداع شديد وحمى.', rule:'seit + Dativ' },
+        { sp:'الطبيب', av:'👨‍⚕️', de:'Haben Sie schon Medikamente genommen?', ipa:'/ˈhaːbn̩ ziː ʃoːn medikaˈmɛntə ɡəˈnɔmən?/', ar:'هل تناولت أدوية بالفعل؟', rule:'Perfekt: haben + genommen' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Nein, ich wollte zuerst mit Ihnen sprechen.', ipa:'/naɪn, ɪç ˈvɔltə tsuˈeːɐ̯st mɪt ˈiːnən ˈʃpʁɛçn̩./', ar:'لا، أردت أن أتحدث معك أولاً.', rule:'Präteritum Modal: wollte' }
+      ]},
+      { id:'d2', level:'A2', title:'مشكلة في الشقة', sub:'Wohnungsmängel', em:'🏠', lines:[
+        { sp:'أنت', av:'🧑', isUser:true, de:'Guten Tag, Herr Weber. Die Heizung in meiner Wohnung funktioniert nicht.', ipa:'/diː ˈhaɪtsʊŋ ɪn ˈmaɪnɐ ˈvoːnʊŋ fʊŋktsi̯oˈniːɐ̯t nɪçt./', ar:'مرحباً سيد فيبر. التدفئة في شقتي لا تعمل.', rule:'Wechselpräp. Dativ: in meiner Wohnung' },
+        { sp:'المؤجر', av:'👨‍💼', de:'Oh, das tut mir leid! Seit wann haben Sie das Problem?', ipa:'/zaɪt van ˈhaːbn̩ ziː das pʁoˈbleːm?/', ar:'آسف لذلك! منذ متى لديك المشكلة؟', rule:'W-Frage' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Seit zwei Tagen. Könnten Sie bitte einen Techniker schicken?', ipa:'/ˈkœntn̩ ziː ˈbɪtə ˈaɪnən ˈtɛçnɪkɐ ˈʃɪkn̩?/', ar:'منذ يومين. هل يمكنك إرسال فني من فضلك؟', rule:'Konjunktiv II: Könnten' }
+      ]},
+      { id:'d3', level:'A2', title:'تخطيط عطلة نهاية الأسبوع', sub:'Wochenendplanung', em:'🌳', lines:[
+        { sp:'الصديق', av:'👩', de:'Hast du Lust, am Samstag einen Ausflug zu machen?', ipa:'/hast duː lʊst, am ˈzamstaːk ˈaɪnən ˈaʊsfluːk tsu ˈmaxn̩?/', ar:'هل لديك رغبة في القيام برحلة يوم السبت؟', rule:'Infinitiv mit zu' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Ja, gern! Wenn das Wetter schön ist, können wir an den See fahren.', ipa:'/vɛn das ˈvɛtɐ ʃøːn ɪst, ˈkœnən viːɐ̯ an deːn zeː ˈfaːʁən./', ar:'نعم بكل سرور! إذا كان الطقس جميلاً يمكننا الذهاب للبحيرة.', rule:'Nebensatz wenn + Wohin? (an den See)' },
+        { sp:'الصديق', av:'👩', de:'Super Idee! Dann bringe ich etwas zu essen mit.', ipa:'/dan ˈbʁɪŋə ɪç ˈɛtvas tsu ˈɛsn̩ mɪt./', ar:'فكرة رائعة! إذن سأحضر معي شيئاً للأكل.', rule:'Trennbares Verb: mitbringen' }
+      ]},
+      { id:'d4', level:'B1', title:'مقابلة عمل', sub:'Vorstellungsgespräch', em:'💼', lines:[
+        { sp:'المدير', av:'👨‍💼', de:'Warum möchten Sie gerade in unserem Unternehmen arbeiten?', ipa:'/vaˈʁʊm ˈmœçtn̩ ziː ɡəˈʁaːdə ɪn ˈʊnzəʁəm ˌʊntɐˈneːmən ˈaʁbaɪtn̩?/', ar:'لماذا ترغب بالعمل في شركتنا تحديداً؟', rule:'Dativ Neutrum: in unserem' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Ich interessiere mich für Ihre Projekte, weil ich meine Erfahrungen erweitern möchte.', ipa:'/ɪç ɪntəʁɛˈsiːʁə mɪç fyːɐ̯ ˈiːʁə pʁoˈjɛktə, vaɪl ɪç ˈmaɪnə ɛɐ̯ˈfaːʁʊŋən ɛɐ̯ˈvaɪtɐn ˈmœçtə./', ar:'أهتم بمشاريعكم لأنني أريد توسيع خبراتي.', rule:'Reflexiv + weil Nebensatz' },
+        { sp:'المدير', av:'👨‍💼', de:'Das klingt überzeugend. Wann könnten Sie bei uns anfangen?', ipa:'/van ˈkœntn̩ ziː baɪ ʊns ˈanˌfaŋən?/', ar:'هذا يبدو مقنعاً. متى يمكنك البدء معنا؟', rule:'Konjunktiv II: könnten' }
+      ]},
+      { id:'d5', level:'B1', title:'شكوى رسمية / خدمة العملاء', sub:'Reklamation', em:'📦', lines:[
+        { sp:'أنت', av:'🧑', isUser:true, de:'Guten Tag, ich habe gestern ein Paket bekommen, aber das Gerät ist beschädigt.', ipa:'/das ɡəˈʁɛːt ɪst bəˈʃɛːdɪçt./', ar:'مرحباً، استلمتُ طرداً أمس، لكن الجهاز تالف.', rule:'Perfekt + Zustandspassiv' },
+        { sp:'الموظف', av:'👩‍💼', de:'Das bedauere ich sehr. Wurde der Karton beim Transport beschädigt?', ipa:'/ˈvʊʁdə deːɐ̯ kaʁˈtɔn baɪm tʁansˈpɔʁt bəˈʃɛːdɪçt?/', ar:'يؤسفني ذلك جداً. هل تضررت الكرتونة أثناء النقل؟', rule:'Passiv Präteritum: wurde' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Ja, trotz der Verpackung. Ich würde das Produkt gern umtauschen.', ipa:'/tʁɔts deːɐ̯ fɛɐ̯ˈpakʊŋ. ɪç ˈvʏʁdə das pʁoˈdʊkt ɡɛʁn ˈʊmˌtaʊʃn̩./', ar:'نعم، رغم التغليف. أود استبدال المنتج من فضلك.', rule:'Genitiv (trotz der) + würde' }
+      ]},
+      { id:'d6', level:'B1', title:'مناقشة العمل عن بُعد', sub:'Homeoffice', em:'💻', lines:[
+        { sp:'الزميلة', av:'👩', de:'Meiner Meinung nach spart Homeoffice viel Zeit.', ipa:'/ˈmaɪnɐ ˈmaɪnʊŋ naːx ʃpaːɐ̯t ˈhoːmˌɔfɪs fiːl tsaɪt./', ar:'برأيي أن العمل عن بُعد يوفر وقتاً كثيراً.', rule:'Redemittel: Meiner Meinung nach' },
+        { sp:'أنت', av:'🧑', isUser:true, de:'Einerseits hast du recht, andererseits fehlt der persönliche Kontakt im Team.', ipa:'/ˈaɪnɐzaɪts hast duː ʁɛçt, ˈandɐʁɐzaɪts feːlt deːɐ̯ pɛʁˈzøːnlɪçə kɔnˈtakt./', ar:'من جهة معك حق، ومن جهة أخرى نفتقد التواصل الشخصي في الفريق.', rule:'Doppelkonnektor: einerseits...andererseits' }
+      ]}
+    ];
+
+    const REDEMITTEL = [
+      { cat:'إبداء الرأي (Meinung)', items:[
+        { de:'Meiner Meinung nach ist das eine gute Idee.', ar:'برأيي أن هذه فكرة جيدة.' },
+        { de:'Ich bin davon überzeugt, dass ...', ar:'أنا مقتنع تماماً بأن ...' },
+        { de:'Aus meiner Sicht hat das viele Vorteile.', ar:'من وجهة نظري لهذا عدة مزايا.' }
+      ]},
+      { cat:'الموافقة والاعتراض', items:[
+        { de:'Da bin ich ganz Ihrer Meinung.', ar:'أوافقك الرأي تماماً.' },
+        { de:'Das sehe ich etwas anders.', ar:'أرى ذلك بشكل مختلف قليلاً.' },
+        { de:'Einerseits stimmt das, aber andererseits ...', ar:'من جهة هذا صحيح، لكن من جهة أخرى ...' }
+      ]},
+      { cat:'الاقتراح والتخطيط (Planung)', items:[
+        { de:'Wie wäre es, wenn wir am Freitag treffen?', ar:'ما رأيك لو التقينا يوم الجمعة؟' },
+        { de:'Ich schlage vor, dass wir den Zug nehmen.', ar:'أقترح أن نأخذ القطار.' },
+        { de:'Passt es dir um 18 Uhr?', ar:'هل يناسبك الساعة السادسة مساءً؟' }
+      ]},
+      { cat:'الاعتذار والطلب المهذب', items:[
+        { de:'Könnten Sie das bitte kurz wiederholen?', ar:'هل يمكنك تكرار ذلك باختصار من فضلك؟' },
+        { de:'Es tut mir sehr leid, dass ich zu spät komme.', ar:'أعتذر جداً لتأخري.' },
+        { de:'Wären Sie so freundlich, mir zu helfen?', ar:'هل تتكرم بمساعدتي؟' }
+      ]}
+    ];
+
+    const VERB_SPRINT_DATA = [
+      { inf:'fahren', pr:'fuhr', p2:'ist gefahren', ar:'يسافر/يقود' },
+      { inf:'schreiben', pr:'schrieb', p2:'hat geschrieben', ar:'يكتب' },
+      { inf:'sprechen', pr:'sprach', p2:'hat gesprochen', ar:'يتحدث' },
+      { inf:'sehen', pr:'sah', p2:'hat gesehen', ar:'يرى' },
+      { inf:'gehen', pr:'ging', p2:'ist gegangen', ar:'يذهب' },
+      { inf:'kommen', pr:'kam', p2:'ist gekommen', ar:'يأتي' },
+      { inf:'lesen', pr:'las', p2:'hat gelesen', ar:'يقرأ' },
+      { inf:'nehmen', pr:'nahm', p2:'hat genommen', ar:'يأخذ' },
+      { inf:'geben', pr:'gab', p2:'hat gegeben', ar:'يعطي' },
+      { inf:'finden', pr:'fand', p2:'hat gefunden', ar:'يجد' },
+      { inf:'trinken', pr:'trank', p2:'hat getrunken', ar:'يشرب' },
+      { inf:'essen', pr:'aß', p2:'hat gegessen', ar:'يأكل' },
+      { inf:'bleiben', pr:'blieb', p2:'ist geblieben', ar:'يبقى' },
+      { inf:'helfen', pr:'half', p2:'hat geholfen', ar:'يساعد' },
+      { inf:'verstehen', pr:'verstand', p2:'hat verstanden', ar:'يفهم' },
+      { inf:'fliegen', pr:'flog', p2:'ist geflogen', ar:'يطير' },
+      { inf:'bringen', pr:'brachte', p2:'hat gebracht', ar:'يحضر' },
+      { inf:'denken', pr:'dachte', p2:'hat gedacht', ar:'يفكر' }
+    ];
+
+    /***********************************************************************
+     * 4. NAVIGATION & ROUTING (7 COMPLETE SECTIONS)
+     ***********************************************************************/
+    const NAV = [
+      { id:'dashboard', label:'لوحة التحكم', short:'الرئيسية', icon:'🏠' },
+      { id:'phonetik', label:'استوديو النطق', short:'النطق', icon:'🎙️' },
+      { id:'grammar', label:'أكاديمية القواعد', short:'القواعد', icon:'📐' },
+      { id:'satzbau', label:'مختبر بناء الجملة', short:'الجملة', icon:'🧩' },
+      { id:'vocab', label:'المفردات و 3D SRS', short:'المفردات', icon:'🃏' },
+      { id:'dialogues', label:'المحادثات والتعابير', short:'محادثات', icon:'💬' },
+      { id:'exams', label:'ساحة الاختبارات', short:'اختبارات', icon:'🏆' }
+    ];
+
+    function renderNav() {
+      document.getElementById('desktop-nav').innerHTML = NAV.map(n => `
+        <button onclick="switchTab('${n.id}')" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-extrabold text-sm transition ${
+          state.activeTab === n.id
+            ? 'bg-gradient-to-l from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80'
+        }">
+          <span class="text-lg">${n.icon}</span><span>${n.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mobile-nav').innerHTML = NAV.map(n => `
+        <button onclick="switchTab('${n.id}')" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
+          state.activeTab === n.id ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/70' : 'text-slate-500 dark:text-slate-400'
+        }">
+          <span class="text-base leading-none mb-0.5">${n.icon}</span>
+          <span class="text-[9px] font-extrabold truncate max-w-full">${n.short}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchTab(id) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.activeTab = id;
+      saveState();
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      const c = document.getElementById('app-content');
+      const t = state.activeTab;
+      if (t === 'dashboard') renderDashboard(c);
+      else if (t === 'phonetik') renderPhonetik(c);
+      else if (t === 'grammar') renderGrammar(c);
+      else if (t === 'satzbau') renderSatzbau(c);
+      else if (t === 'vocab') renderVocab(c);
+      else if (t === 'dialogues') renderDialogues(c);
+      else if (t === 'exams') renderExams(c);
+    }
+
+    /***********************************************************************
+     * 5. CHEAT-SHEET DRAWER LOGIC
+     ***********************************************************************/
+    function openCheatSheet() {
+      const m = document.getElementById('cheatsheet-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      renderCheatTab('cases');
+    }
+    function closeCheatSheet() {
+      const m = document.getElementById('cheatsheet-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function renderCheatTab(tab) {
+      document.querySelectorAll('.cs-tab').forEach(b => {
+        b.className = `cs-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${
+          b.dataset.cs === tab ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+        }`;
+      });
+      const body = document.getElementById('cheatsheet-body');
+      if (tab === 'cases') {
+        body.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-center border-collapse font-de ltr-iso text-xs"><thead><tr class="border-b dark:border-slate-700"><th class="p-2">Kasus</th><th class="p-2 text-blue-600">Mask.</th><th class="p-2 text-rose-600">Fem.</th><th class="p-2 text-emerald-600">Neut.</th><th class="p-2 text-purple-600">Plural</th></tr></thead><tbody class="divide-y dark:divide-slate-800 font-bold">
+          <tr><td class="p-2 text-blue-600">Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / —</td></tr>
+          <tr><td class="p-2 text-rose-600">Akkusativ</td><td>den / einen</td><td>die / eine</td><td>das / ein</td><td>die / —</td></tr>
+          <tr><td class="p-2 text-amber-600">Dativ</td><td>dem / einem</td><td>der / einer</td><td>dem / einem</td><td>den + n</td></tr>
+          <tr><td class="p-2 text-purple-600">Genitiv</td><td>des / eines (+s)</td><td>der / einer</td><td>des / eines (+s)</td><td>der / —</td></tr>
+        </tbody></table></div>`;
+      } else if (tab === 'adj') {
+        body.innerHTML = `<p class="font-bold">القاعدة الذهبية: في حالة <span class="text-amber-600">Dativ</span> والجمع مع أداة، نهاية الصفة دائماً <span class="font-de font-black">-en</span>.</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-de ltr-iso text-xs"><div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50"><b>بعد der/die/das</b><br>Nom: -e / -e / -e / -en<br>Akk: -en / -e / -e / -en</div><div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50"><b>بعد ein/kein/mein</b><br>Nom: -er / -e / -es / -en<br>Akk: -en / -e / -es / -en</div><div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50"><b>بدون أداة (Null)</b><br>Nom: -er / -e / -es / -e<br>Akk: -en / -e / -es / -e</div></div>`;
+      } else if (tab === 'prep') {
+        body.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900"><b>حروف الجر ذات الحالتين (9):</b><p class="font-de font-black ltr-iso text-base mt-1 text-amber-700 dark:text-amber-300">in · an · auf · über · unter · vor · hinter · neben · zwischen</p><p class="mt-2 font-bold">Wo? (مكان ثابت / سكون) ← <span class="text-amber-600">Dativ</span><br>Wohin? (حركة واتجاه) ← <span class="text-rose-600">Akkusativ</span></p></div>`;
+      } else if (tab === 'conn') {
+        body.innerHTML = `<div class="space-y-2"><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><b>Pos. 0 (لا تغير الترتيب):</b> <span class="font-de ltr-iso">und, aber, oder, denn, sondern</span></div><div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50"><b>Pos. 1 (الفعل بعدها مباشرة):</b> <span class="font-de ltr-iso">deshalb, trotzdem, dann, außerdem, allerdings</span></div><div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50"><b>Nebensatz (الفعل في آخر الجملة):</b> <span class="font-de ltr-iso">weil, dass, wenn, obwohl, als, bevor, nachdem, während</span></div></div>`;
+      } else if (tab === 'ipa') {
+        body.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-ipa ltr-iso text-xs"><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[ç]</b> ich, nicht, Kirche</div><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[x]</b> ach, Nacht, Buch</div><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[ʃ]</b> Schule, Kirsche</div><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[øː]</b> schön, Öl</div><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[yː]</b> über, Hüte</div><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><b>[ts]</b> Zeit, Zug</div></div>`;
+      }
+    }
+
+    /***********************************************************************
+     * 6. SECTION 1: DASHBOARD (BENTO GRID)
+     ***********************************************************************/
+    function renderDashboard(c) {
+      const a2Done = state.completedGrammar.filter(id => id.startsWith('a2_')).length;
+      const b1Done = state.completedGrammar.filter(id => id.startsWith('b1_')).length;
+      const acc = state.discTotal > 0 ? Math.round((state.discCorrect / state.discTotal) * 100) : 0;
+      const maxW = Math.max(40, ...state.weeklyXp);
+      const days = ['س','ح','ن','ث','ر','خ','ج'];
+
+      c.innerHTML = `
+        <div class="space-y-5 animate-pop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Hero -->
+            <div class="lg:col-span-8 rounded-3xl bg-gradient-to-l from-blue-600 via-indigo-700 to-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold text-amber-300 mb-3">🎯 DeutschStart Pro • A2 → B1 Mastery</span>
+              <h2 class="text-2xl sm:text-3xl font-black mb-2">أهلاً بك في منصة إتقان الألمانية (النطق والقواعد)</h2>
+              <p class="text-blue-100 text-xs sm:text-sm max-w-xl mb-5">مصمّمة خصيصاً للناطقين بالعربية لاجتياز مستويي A2 و B1 بثقة، مع تركيز فائق على مخارج الحروف، النبر، وتراكيب الجمل.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="switchTab('phonetik')" class="px-4 py-2.5 rounded-xl bg-white text-blue-700 font-extrabold text-xs sm:text-sm shadow">🎙️ استوديو النطق</button>
+                <button onclick="switchTab('grammar')" class="px-4 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-extrabold text-xs sm:text-sm shadow">📐 أكاديمية القواعد</button>
+                <button onclick="switchTab('satzbau')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20">🧩 مختبر الجملة</button>
+              </div>
+            </div>
+
+            <!-- Weekly Chart -->
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-black text-sm">📊 نشاط الأسبوع</h3>
+                <span class="text-xs font-extrabold text-amber-600">${state.xp} XP</span>
+              </div>
+              <div class="flex items-end justify-between gap-2 h-28 pt-2">
+                ${state.weeklyXp.map((v, i) => `
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <div class="w-full rounded-t-lg ${i===6?'bg-gradient-to-t from-blue-600 to-purple-500':'bg-blue-100 dark:bg-slate-800'}" style="height:${Math.max(10, Math.round((v/maxW)*100))}%"></div>
+                    <span class="text-[10px] font-bold text-slate-400">${days[i]}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex justify-between text-xs font-bold text-slate-500">
+                <span>دقة التمييز السمعي</span><span class="text-emerald-600 font-black">${acc}%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800"><p class="text-[11px] font-bold text-slate-500">دروس A2 المتقنة</p><p class="text-2xl font-black text-blue-600 mt-1">${a2Done} / 7</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800"><p class="text-[11px] font-bold text-slate-500">دروس B1 المتقنة</p><p class="text-2xl font-black text-purple-600 mt-1">${b1Done} / 7</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800"><p class="text-[11px] font-bold text-slate-500">دقة النطق والسمع</p><p class="text-2xl font-black text-emerald-600 mt-1">${acc}%</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800"><p class="text-[11px] font-bold text-slate-500">بطاقات للمراجعة</p><p class="text-2xl font-black text-amber-600 mt-1">${VOCAB_DATA.length - Object.keys(state.srs).length}</p></div>
+          </div>
+
+          <!-- Daily Spotlight Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-extrabold text-purple-600">📌 قاعدة اليوم</span>
+              <h4 class="font-black text-sm mt-1">Nebensatz مع obwohl</h4>
+              <p class="text-xs text-slate-500 mt-1">تُرسل الفعل المصرّف لآخر الجملة للتعبير عن التناقض.</p>
+              <p class="font-de ltr-iso text-xs font-bold mt-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Obwohl es regnet, gehe ich raus.</p>
+              <button onclick="speakGerman('Obwohl es regnet, gehe ich raus.', 0.9)" class="mt-2.5 text-xs font-extrabold text-blue-600">🔊 استمع للمثال</button>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-extrabold text-rose-600">⚖️ ثنائي النطق الصعب اليوم</span>
+              <h4 class="font-black text-sm mt-1 font-de ltr-iso">Kirche [ç] vs Kirsche [ʃ]</h4>
+              <p class="text-xs text-slate-500 mt-1">كنيسة مقابل كرز — فرق بسيط في استدارة الشفتين!</p>
+              <div class="flex gap-2 mt-3">
+                <button onclick="speakGerman('Kirche', 0.72)" class="flex-1 py-2 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">Kirche 🔊</button>
+                <button onclick="speakGerman('Kirsche', 0.72)" class="flex-1 py-2 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">Kirsche 🔊</button>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-extrabold text-emerald-600">👅 معجّز اللسان اليوم</span>
+              <p class="font-de ltr-iso text-xs font-black mt-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">Zwanzig Zwerge zeigen zu zehn Zielscheiben.</p>
+              <div class="flex gap-2 mt-2.5">
+                <button onclick="speakGerman('Zwanzig Zwerge zeigen zu zehn Zielscheiben.', 0.72)" class="flex-1 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">🐢 بطيء</button>
+                <button onclick="openMicModal('Zwanzig Zwerge zeigen zu zehn Zielscheiben.', '', 'عشرون قزماً...')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🎤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /***********************************************************************
+     * 7. SECTION 2: PRONUNCIATION & PHONETIK LAB (5 SUB-TABS)
+     ***********************************************************************/
+    let phonTab = 'pairs'; // pairs | stress | disc | speech | rules
+    let discQ = null, discAnswered = false;
+
+    function renderPhonetik(c) {
+      c.innerHTML = `
+        <div class="space-y-5 animate-pop">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id:'pairs', l:'🔊 الأصوات الصعبة (16)' },
+              { id:'stress', l:'📈 النبر والتنغيم' },
+              { id:'disc', l:'🎧 اختبار التمييز السمعي' },
+              { id:'speech', l:'🎤 مختبر التحدث ومعجّزات اللسان' },
+              { id:'rules', l:'📜 القواعد الذهبية للنطق' }
+            ].map(t => `<button onclick="phonTab='${t.id}';renderPhonetik(document.getElementById('app-content'))" class="shrink-0 px-4 py-2 rounded-2xl text-xs font-extrabold border transition ${phonTab===t.id?'bg-blue-600 text-white border-blue-600 shadow':'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">${t.l}</button>`).join('')}
+          </div>
+          <div id="phon-body"></div>
+        </div>
+      `;
+      const b = document.getElementById('phon-body');
+      if (phonTab === 'pairs') {
+        b.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${MINIMAL_PAIRS.map(p => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-center mb-2"><h4 class="font-black text-sm">${p.title}</h4><span class="font-ipa text-[11px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-600 ltr-iso">${p.ipa}</span></div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">💡 ${p.tip}</p>
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 text-center">
+                <p class="font-de font-black text-base ltr-iso">${p.a.w}</p>
+                <p class="font-ipa text-[10px] text-slate-400 ltr-iso">${p.a.p}</p>
+                <p class="text-xs font-bold text-blue-600 mt-0.5">${p.a.m}</p>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="speakGerman('${p.a.w}',0.98)" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px]">🔊</button>
+                  <button onclick="speakGerman('${p.a.w}',0.52)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">🐌</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 text-center">
+                <p class="font-de font-black text-base ltr-iso">${p.b.w}</p>
+                <p class="font-ipa text-[10px] text-slate-400 ltr-iso">${p.b.p}</p>
+                <p class="text-xs font-bold text-rose-600 mt-0.5">${p.b.m}</p>
+                <div class="flex justify-center gap-1 mt-2">
+                  <button onclick="speakGerman('${p.b.w}',0.98)" class="px-2 py-1 rounded bg-rose-600 text-white text-[10px]">🔊</button>
+                  <button onclick="speakGerman('${p.b.w}',0.52)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-[10px]">🐌</button>
+                </div>
+              </div>
+            </div>
+            <button onclick="speakGerman('${p.ex.replace(/'/g,"\\'")}',0.85)" class="w-full text-left px-3 py-2 rounded-xl bg-slate-100/70 dark:bg-slate-800 text-xs font-de ltr-iso hover:bg-blue-50 transition">🔊 ${p.ex}</button>
+          </div>
+        `).join('')}</div>`;
+      } else if (phonTab === 'stress') {
+        b.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+              <h4 class="font-black mb-3">● نبر الكلمة يغيّر المعنى! (Wortakzent)</h4>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 flex justify-between items-center">
+                  <div><p class="font-de font-black ltr-iso"><span class="text-blue-600 underline">UM</span>fahren (● • •)</p><p class="text-slate-500">يدوس / يصدم (منفصل)</p></div>
+                  <button onclick="speakGerman('umfahren',0.75)" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold">🔊</button>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 flex justify-between items-center">
+                  <div><p class="font-de font-black ltr-iso">um<span class="text-rose-600 underline">FAH</span>ren (• ● •)</p><p class="text-slate-500">يلتف حول شيء (غير منفصل)</p></div>
+                  <button onclick="speakGerman('Ich umfahre den Stau.',0.75)" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold">🔊</button>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 flex justify-between items-center">
+                  <div><p class="font-de font-black ltr-iso">über<span class="text-purple-600 underline">SET</span>zen (• • ● •)</p><p class="text-slate-500">يترجم نصاً (غير منفصل)</p></div>
+                  <button onclick="speakGerman('Ich übersetze den Text.',0.75)" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white font-bold">🔊</button>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+              <h4 class="font-black mb-3">📈 منحنيات التنغيم (Intonation)</h4>
+              <div class="space-y-3">
+                ${[
+                  { l:'جملة خبرية (↘)', ex:'Ich komme aus Berlin.', d:'M10,20 Q70,15 150,42', col:'#2563eb' },
+                  { l:'سؤال نعم/لا (↗)', ex:'Kommst du heute mit?', d:'M10,38 Q80,35 150,12', col:'#059669' },
+                  { l:'سؤال بـ W (↘)', ex:'Wo wohnen Sie?', d:'M10,18 Q70,16 150,42', col:'#d97706' }
+                ].map(it => `
+                  <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-3">
+                    <div><p class="font-extrabold text-xs">${it.l}</p><p class="font-de text-xs text-slate-500 ltr-iso">${it.ex}</p></div>
+                    <svg class="w-28 h-10 shrink-0" viewBox="0 0 160 50"><path d="${it.d}" fill="none" stroke="${it.col}" stroke-width="4" stroke-linecap="round"/></svg>
+                    <button onclick="speakGerman('${it.ex}',0.9)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold">🔊</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>`;
+      } else if (phonTab === 'disc') {
+        if (!discQ) newDiscQ();
+        b.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm text-center">
+            <p class="text-xs font-bold text-slate-500 mb-2">الدقة التراكمية: ${state.discCorrect} / ${state.discTotal}</p>
+            <h4 class="font-black text-lg mb-4">🎧 أي كلمة سمعت؟</h4>
+            <div class="flex justify-center gap-2 mb-6">
+              <button onclick="speakGerman(discQ.ansWord,0.95)" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">🔊 استمع عادي</button>
+              <button onclick="speakGerman(discQ.ansWord,0.58)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">🐌 بطيء جداً</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <button onclick="answerDisc('a')" ${discAnswered?'disabled':''} class="p-4 rounded-2xl border-2 font-de font-black text-lg ltr-iso ${discAnswered ? (discQ.ans==='a'?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40':'opacity-60 border-slate-200') : 'border-slate-200 dark:border-slate-700 hover:border-blue-500'}">${discQ.pair.a}<div class="text-xs font-cairo text-slate-500 mt-1">${discAnswered?discQ.pair.am:''}</div></button>
+              <button onclick="answerDisc('b')" ${discAnswered?'disabled':''} class="p-4 rounded-2xl border-2 font-de font-black text-lg ltr-iso ${discAnswered ? (discQ.ans==='b'?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40':'opacity-60 border-slate-200') : 'border-slate-200 dark:border-slate-700 hover:border-blue-500'}">${discQ.pair.b}<div class="text-xs font-cairo text-slate-500 mt-1">${discAnswered?discQ.pair.bm:''}</div></button>
+            </div>
+            ${discAnswered ? `<p class="text-xs font-bold text-blue-600 mb-3">💡 ${discQ.pair.tip} — <span class="font-ipa ltr-iso">${discQ.ans==='a'?discQ.pair.ipaA:discQ.pair.ipaB}</span></p><button onclick="newDiscQ();renderPhonetik(document.getElementById('app-content'))" class="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white font-bold text-sm">السؤال التالي ←</button>` : ''}
+          </div>`;
+      } else if (phonTab === 'speech') {
+        b.innerHTML = `
+          <div class="space-y-4">
+            <!-- Custom Practice Box -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+              <h4 class="font-black text-sm mb-2">✍️ اكتب أو الصق أي جملة ألمانية للتدريب عليها:</h4>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="custom-de-input" type="text" dir="ltr" placeholder="z.B. Ich möchte einen Termin vereinbaren." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-de text-sm" />
+                <button onclick="const v=document.getElementById('custom-de-input').value.trim();if(v)speakGerman(v,0.9)" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">🔊 عادي</button>
+                <button onclick="const v=document.getElementById('custom-de-input').value.trim();if(v)speakGerman(v,0.58)" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🐌 بطيء</button>
+                <button onclick="const v=document.getElementById('custom-de-input').value.trim();if(v)openMicModal(v,'','نصك الخاص')" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">🎤 قيّم نطقي</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${filterByCefr(ZUNGENBRECHER).map(z => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex justify-between items-center mb-1"><span class="px-2 py-0.5 rounded text-[10px] font-black ${z.level==='A2'?'bg-blue-100 text-blue-700':'bg-purple-100 text-purple-700'}">${z.level}</span><span class="font-ipa text-[10px] text-slate-400 ltr-iso">${z.focus}</span></div>
+                    <p class="font-de font-black text-sm ltr-iso mt-1">${z.de}</p>
+                    <p class="text-xs text-slate-500 mt-1">${z.ar}</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="speakGerman('${z.de.replace(/'/g,"\\'")}',0.95)" class="flex-1 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">🔊</button>
+                    <button onclick="speakGerman('${z.de.replace(/'/g,"\\'")}',0.58)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🐌</button>
+                    <button onclick="openMicModal('${z.de.replace(/'/g,"\\'")}','','${z.ar}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 text-xs font-bold">🎤 تدرب</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else {
+        b.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${[
+            { t:'Auslautverhärtung (تقسية الحرف الأخير)', d:'الأحرف b, d, g في نهاية الكلمة أو المقطع تصبح p, t, k!', ex:'Tag → [taːk]  |  Hund → [hʊnt]  |  lieb → [liːp]' },
+            { t:'Knacklaut [ʔ] (الهمزة الألمانية)', d:'قبل كل حرف علة في بداية الكلمة أو المقطع ننطق وقفة خفيفة (همزة) ولا نصل الحرف السابق بها.', ex:'Ver-ein [fɛɐ̯ˈʔaɪn]  |  be-arbeiten [bəˈʔaʁbaɪtn̩]' },
+            { t:'Reduktionssilben (-en, -el, -er)', d:'المقطع الأخير غير المنبور يُخفّف بسرعة ولا يُنطق بحروف واضحة ثقيلة.', ex:'haben → [haːbm̩]  |  Lehrer → [ˈleːʁɐ]' },
+            { t:'Dehnungs-h & Doppelvokal', d:'حرف h بعد حرف علة يُطيل الصوت فقط ولا يُنطق أبداً!', ex:'fahren → [faːʁən]  |  Staat → [ʃtaːt]' }
+          ].map(r => `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+              <h4 class="font-black text-base text-blue-600 mb-2">${r.t}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${r.d}</p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 font-ipa text-xs ltr-iso font-bold">${r.ex}</div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+    }
+
+    function newDiscQ() {
+      const pair = DISC_PAIRS[Math.floor(Math.random() * DISC_PAIRS.length)];
+      const ans = Math.random() < 0.5 ? 'a' : 'b';
+      discQ = { pair, ans, ansWord: ans === 'a' ? pair.a : pair.b };
+      discAnswered = false;
+      setTimeout(() => speakGerman(discQ.ansWord, 0.9), 200);
+    }
+    function answerDisc(choice) {
+      if (discAnswered) return;
+      discAnswered = true;
+      state.discTotal++;
+      if (choice === discQ.ans) { state.discCorrect++; addXP(6, 'تمييز سمعي صحيح!'); }
+      else showToast('استمع للفرق في النطق وجرب مرة أخرى', '🎧');
+      saveState();
+      renderPhonetik(document.getElementById('app-content'));
+    }
+
+    /***********************************************************************
+     * 8. SECTION 3: GRAMMAR MASTERY HUB (14 COMPLETE LESSONS)
+     ***********************************************************************/
+    let activeLessonId = null;
+    let gSearch = '';
+
+    function renderGrammar(c) {
+      if (activeLessonId) {
+        const l = GRAMMAR_LESSONS.find(x => x.id === activeLessonId);
+        const done = state.completedGrammar.includes(l.id);
+        c.innerHTML = `
+          <div class="space-y-5 animate-pop max-w-4xl mx-auto">
+            <button onclick="activeLessonId=null;renderGrammar(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-extrabold">→ العودة لقائمة الدروس</button>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-black ${l.level==='A2'?'bg-blue-100 text-blue-700':'bg-purple-100 text-purple-700'}">مستوى ${l.level}</span>
+                ${done ? '<span class="text-xs font-extrabold text-emerald-600">✅ مكتمل</span>' : ''}
+              </div>
+              <h2 class="text-2xl font-black mb-1">${l.title}</h2>
+              <p class="text-sm text-slate-500 mb-4">${l.summary}</p>
+              <div class="p-4 rounded-2xl bg-slate-900 text-white font-de ltr-iso text-xs sm:text-sm font-bold text-center mb-5">${l.formula}</div>
+
+              <!-- Table -->
+              <div class="overflow-x-auto mb-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-center text-xs sm:text-sm border-collapse">
+                  <thead class="bg-slate-50 dark:bg-slate-800"><tr>${l.table.headers.map(h=>`<th class="p-2.5 font-extrabold">${h}</th>`).join('')}</tr></thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${l.table.rows.map(r=>`<tr>${r.map(cell=>`<td class="p-2.5 font-bold font-de ltr-iso">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+                </table>
+              </div>
+
+              <!-- Examples -->
+              <h3 class="font-black text-base mb-3">📌 أمثلة محلّلة مع النطق</h3>
+              <div class="space-y-2.5 mb-5">
+                ${l.examples.map(ex => `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="font-de font-bold text-sm ltr-iso">${ex.de}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">${ex.ar}</p>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                      <button onclick="speakGerman('${ex.plain.replace(/'/g,"\\'")}',0.95)" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">🔊</button>
+                      <button onclick="speakGerman('${ex.plain.replace(/'/g,"\\'")}',0.65)" class="px-2.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold">🐢</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Mistakes Warning -->
+              <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 mb-6">
+                <h4 class="font-black text-sm text-rose-700 dark:text-rose-300 mb-2">⚠️ احذر! أخطاء شائعة للعرب</h4>
+                ${l.mistakes.map(m => `
+                  <div class="text-xs space-y-1 mb-2 last:mb-0">
+                    <p class="font-de ltr-iso"><span class="text-rose-600 font-black">❌</span> <del>${m.w}</del></p>
+                    <p class="font-de ltr-iso"><span class="text-emerald-600 font-black">✅</span> <b>${m.c}</b></p>
+                    <p class="text-slate-600 dark:text-slate-300">${m.why}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Built-in Mini Quiz -->
+              <h3 class="font-black text-base mb-3">🎯 اختبر فهمك فوراً</h3>
+              <div class="space-y-4">
+                ${l.quiz.map((q, qi) => `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                    <p class="font-bold text-sm mb-2">${qi+1}. <span class="font-de">${q.q}</span></p>
+                    <div class="flex flex-wrap gap-2">
+                      ${q.opts.map((o, oi) => `<button onclick="checkLessonQ(this,${oi===q.ok},'${q.exp.replace(/'/g,"\\'")}')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-extrabold font-de ltr-iso hover:border-blue-500 transition">${o}</button>`).join('')}
+                    </div>
+                    <p class="lq-fb hidden mt-2 text-xs font-bold"></p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <button onclick="markLessonDone('${l.id}')" class="mt-6 w-full py-3 rounded-2xl ${done?'bg-emerald-600':'bg-blue-600 hover:bg-blue-700'} text-white font-black text-sm shadow-lg transition">
+                ${done ? '✅ تم إتمام هذا الدرس' : '✓ علّم الدرس كمكتمل (+25 XP)'}
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const list = filterByCefr(GRAMMAR_LESSONS).filter(l => !gSearch || l.title.includes(gSearch) || l.summary.includes(gSearch));
+      c.innerHTML = `
+        <div class="space-y-5 animate-pop">
+          <div class="relative max-w-md">
+            <input type="text" value="${gSearch}" oninput="gSearch=this.value;renderGrammar(document.getElementById('app-content'))" placeholder="ابحث في دروس القواعد..." class="w-full pr-10 pl-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.map(l => {
+              const done = state.completedGrammar.includes(l.id);
+              return `
+                <button onclick="activeLessonId='${l.id}';renderGrammar(document.getElementById('app-content'))" class="text-right bg-white dark:bg-slate-900 rounded-3xl p-5 border-2 ${done?'border-emerald-400/70':'border-slate-200/80 dark:border-slate-800 hover:border-blue-400'} shadow-sm transition flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-black ${l.level==='A2'?'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300':'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'}">${l.level}</span>
+                      ${done ? '<span class="text-emerald-600 text-xs font-black">✅ متقن</span>' : ''}
+                    </div>
+                    <h3 class="font-black text-base mb-1">${l.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${l.summary}</p>
+                  </div>
+                  <span class="mt-4 text-xs font-extrabold text-blue-600 dark:text-blue-400">افتح الدرس والشرح ←</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function checkLessonQ(btn, isOk, exp) {
+      const box = btn.parentElement.nextElementSibling;
+      box.classList.remove('hidden');
+      if (isOk) {
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+        box.className = 'lq-fb mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400';
+        box.textContent = `✅ صحيح! ${exp}`;
+      } else {
+        btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+        box.className = 'lq-fb mt-2 text-xs font-bold text-rose-600 dark:text-rose-400';
+        box.textContent = `❌ غير صحيح. ${exp}`;
+      }
+    }
+    function markLessonDone(id) {
+      if (!state.completedGrammar.includes(id)) {
+        state.completedGrammar.push(id);
+        triggerConfetti();
+        addXP(25, 'إتقان درس قواعد!');
+      }
+      renderGrammar(document.getElementById('app-content'));
+    }
+
+    /***********************************************************************
+     * 9. SECTION 4: SATZBAU VISUALIZER & SENTENCE BUILDER (16 CHALLENGES)
+     ***********************************************************************/
+    let sbIdx = 0, sbBuilt = [], sbPool = null, sbShowHint = false;
+
+    function renderSatzbau(c) {
+      const list = filterByCefr(SATZBAU_TASKS);
+      if (sbIdx >= list.length) sbIdx = 0;
+      const t = list[sbIdx];
+      if (!sbPool) sbPool = [...t.words].sort(() => Math.random() - 0.5);
+
+      c.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+          <div class="bg-slate-900 text-white rounded-3xl p-4 flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-600">V2-Regel: الفعل في الموقع 2</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-600">Nebensatz: الفعل في النهاية</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600">TEKAMOLO: زمن · سبب · كيف · مكان</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-center mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-black ${t.level==='A2'?'bg-blue-100 text-blue-700':'bg-purple-100 text-purple-700'}">${t.level} • ${t.rule}</span>
+              <span class="text-xs font-bold text-slate-400">تحدي ${sbIdx+1} / ${list.length}</span>
+            </div>
+            <p class="text-xs font-bold text-slate-500 text-center">رتّب الكلمات لتكوين الجملة الألمانية:</p>
+            <h3 class="text-xl sm:text-2xl font-black text-center mt-1 mb-5">${t.ar}</h3>
+
+            <!-- Slots -->
+            <div class="min-h-[72px] p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-dashed border-blue-300 dark:border-blue-800 flex flex-wrap gap-2 justify-center mb-4 ltr-iso">
+              ${sbBuilt.length === 0 ? '<span class="text-xs text-slate-400 self-center">اضغط على الكلمات بالأسفل لوضعها هنا...</span>' :
+                sbBuilt.map((w, i) => `<button onclick="sbBuilt.splice(${i},1);sbPool.push('${w.replace(/'/g,"\\'")}');renderSatzbau(document.getElementById('app-content'))" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white font-de font-bold text-sm shadow">${w}</button>`).join('')}
+            </div>
+
+            <!-- Bank -->
+            <div class="flex flex-wrap gap-2 justify-center mb-5 ltr-iso">
+              ${sbPool.map((w, i) => `<button onclick="sbPool.splice(${i},1);sbBuilt.push('${w.replace(/'/g,"\\'")}');renderSatzbau(document.getElementById('app-content'))" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-de font-bold text-sm hover:border-blue-500 transition">${w}</button>`).join('')}
+            </div>
+
+            ${sbShowHint ? `<p class="text-xs font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl mb-4 text-center">💡 ${t.hint}</p>` : ''}
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="checkSatzbau()" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-sm">✓ تحقق من الترتيب</button>
+              <button onclick="sbShowHint=!sbShowHint;renderSatzbau(document.getElementById('app-content'))" class="px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 text-xs font-extrabold">💡 تلميح</button>
+              <button onclick="sbBuilt=[];sbPool=null;renderSatzbau(document.getElementById('app-content'))" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">🔄</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function checkSatzbau() {
+      const list = filterByCefr(SATZBAU_TASKS);
+      const t = list[sbIdx];
+      const built = sbBuilt.join(' ');
+      const target = t.words.join(' ');
+      if (built === target) {
+        speakGerman(target, 0.92);
+        addXP(15, 'ترتيب جملة صحيح!');
+        sbIdx = (sbIdx + 1) % list.length;
+        sbBuilt = []; sbPool = null; sbShowHint = false;
+        renderSatzbau(document.getElementById('app-content'));
+      } else {
+        showToast('الترتيب غير مطابق تماماً، راجع موقع الفعل!', '💡');
+      }
+    }
+
+    /***********************************************************************
+     * 10. SECTION 5: VOCABULARY & 3D SRS FLASHCARDS (60 WORDS)
+     ***********************************************************************/
+    let vCat = 'all', vMode = 'grid', vIdx = 0, vFlipped = false;
+
+    function getFilteredVocab() {
+      return filterByCefr(VOCAB_DATA).filter(w => vCat === 'all' || w.cat === vCat);
+    }
+
+    function renderVocab(c) {
+      const list = getFilteredVocab();
+      if (vIdx >= list.length) vIdx = 0;
+
+      c.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${VOCAB_CATEGORIES.map(cat => `<button onclick="vCat='${cat.id}';vIdx=0;renderVocab(document.getElementById('app-content'))" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold border ${vCat===cat.id?'bg-blue-600 text-white border-blue-600':'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">${cat.label}</button>`).join('')}
+            </div>
+            <div class="inline-flex bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
+              <button onclick="vMode='grid';renderVocab(document.getElementById('app-content'))" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${vMode==='grid'?'bg-white dark:bg-slate-900 text-blue-600 shadow':''}">القائمة (${list.length})</button>
+              <button onclick="vMode='srs';vFlipped=false;renderVocab(document.getElementById('app-content'))" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${vMode==='srs'?'bg-white dark:bg-slate-900 text-purple-600 shadow':''}">🃏 بطاقات 3D SRS</button>
+            </div>
+          </div>
+
+          ${vMode === 'grid' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${list.map(w => {
+                const artCol = w.art==='der'?'text-blue-600':w.art==='die'?'text-rose-600':w.art==='das'?'text-emerald-600':'';
+                const full = w.art ? `${w.art} ${w.de}` : w.de;
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div class="flex justify-between items-center mb-2">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-black ${w.level==='A2'?'bg-blue-100 text-blue-700':'bg-purple-100 text-purple-700'}">${w.level}</span>
+                        <span class="text-[11px] font-bold text-slate-400 font-de ltr-iso">${w.info}</span>
+                      </div>
+                      <h4 class="font-de font-black text-xl ltr-iso"><span class="${artCol}">${w.art}</span> ${w.de}</h4>
+                      <p class="font-ipa text-[11px] text-slate-400 ltr-iso mt-0.5">${w.ipa}</p>
+                      <p class="font-extrabold text-sm mt-1">${w.ar}</p>
+                      <p class="font-de text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 ltr-iso">${w.ex}</p>
+                    </div>
+                    <div class="flex gap-2 mt-3">
+                      <button onclick="speakGerman('${full}',0.95)" class="flex-1 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">🔊 عادي</button>
+                      <button onclick="speakGerman('${full}',0.62)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🐢</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          ` : renderFlashcardSRS(list)}
+        </div>`;
+    }
+
+    function renderFlashcardSRS(list) {
+      const w = list[vIdx];
+      const full = w.art ? `${w.art} ${w.de}` : w.de;
+      return `
+        <div class="max-w-md mx-auto py-4">
+          <p class="text-center text-xs font-bold text-slate-500 mb-3">بطاقة ${vIdx+1} / ${list.length} • اضغط للقلب</p>
+          <div class="perspective-1000 w-full h-72 cursor-pointer" onclick="vFlipped=!vFlipped;renderVocab(document.getElementById('app-content'))">
+            <div class="relative w-full h-full transition-transform duration-500 transform-style-3d ${vFlipped?'rotate-y-180':''}">
+              <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-blue-200 dark:border-blue-900 shadow-xl p-6 flex flex-col items-center justify-center text-center">
+                <span class="px-2.5 py-0.5 rounded text-xs font-black mb-2 ${w.level==='A2'?'bg-blue-100 text-blue-700':'bg-purple-100 text-purple-700'}">${w.level}</span>
+                <h3 class="text-2xl sm:text-3xl font-black font-de ltr-iso">${full}</h3>
+                <p class="font-ipa text-xs text-slate-400 ltr-iso mt-1">${w.ipa}</p>
+                <p class="text-xs text-slate-400 mt-4">اضغط لإظهار المعنى والمثال</p>
+              </div>
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-3xl shadow-xl p-6 flex flex-col items-center justify-center text-center">
+                <h3 class="text-2xl font-black mb-1">${w.ar}</h3>
+                <p class="text-xs text-blue-100 font-de ltr-iso mb-3">${w.info}</p>
+                <p class="text-xs font-de ltr-iso bg-white/15 p-3 rounded-xl w-full">${w.ex}</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-2 mt-4">
+            <button onclick="speakGerman('${full}',0.95)" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">🔊 عادي</button>
+            <button onclick="speakGerman('${full}',0.6)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">🐢 بطيء</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-4">
+            <button onclick="rateSrs('${w.id}','hard',${list.length})" class="py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 text-xs font-extrabold border border-rose-200">صعب</button>
+            <button onclick="rateSrs('${w.id}','good',${list.length})" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 text-xs font-extrabold border border-amber-200">جيد (+3 XP)</button>
+            <button onclick="rateSrs('${w.id}','easy',${list.length})" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">سهل (+5 XP)</button>
+          </div>
+        </div>`;
+    }
+
+    function rateSrs(id, rating, len) {
+      const days = rating === 'easy' ? 7 : rating === 'good' ? 3 : 1;
+      state.srs[id] = { rating, due: Date.now() + days * 86400000 };
+      if (rating === 'easy') addXP(5, 'متقنة في SRS');
+      else if (rating === 'good') addXP(3);
+      saveState();
+      vIdx = (vIdx + 1) % len;
+      vFlipped = false;
+      renderVocab(document.getElementById('app-content'));
+    }
+
+    /***********************************************************************
+     * 11. SECTION 6: DIALOGUES, ROLEPLAY & REDEMITTEL-BANK
+     ***********************************************************************/
+    let dTab = 'dialogues', dIdx = 0, dShowIpa = false, dRoleplay = false;
+
+    function renderDialogues(c) {
+      const list = filterByCefr(DIALOGUES);
+      if (dIdx >= list.length) dIdx = 0;
+      const d = list[dIdx];
+
+      c.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="inline-flex bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <button onclick="dTab='dialogues';renderDialogues(document.getElementById('app-content'))" class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${dTab==='dialogues'?'bg-blue-600 text-white':''}">💬 المحادثات</button>
+              <button onclick="dTab='redemittel';renderDialogues(document.getElementById('app-content'))" class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${dTab==='redemittel'?'bg-purple-600 text-white':''}">🗣️ بنك التعابير (Redemittel)</button>
+            </div>
+            ${dTab==='dialogues' ? `
+              <div class="flex gap-2">
+                <button onclick="dShowIpa=!dShowIpa;renderDialogues(document.getElementById('app-content'))" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">${dShowIpa?'إخفاء IPA':'إظهار IPA'}</button>
+                <button onclick="dRoleplay=!dRoleplay;renderDialogues(document.getElementById('app-content'))" class="px-3 py-1.5 rounded-xl ${dRoleplay?'bg-emerald-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'} text-xs font-bold">🎭 وضع التمثيل</button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${dTab === 'redemittel' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${REDEMITTEL.map(g => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800">
+                  <h4 class="font-black text-purple-600 mb-3">${g.cat}</h4>
+                  <div class="space-y-2.5">
+                    ${g.items.map(it => `
+                      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2">
+                        <div><p class="font-de font-bold text-xs sm:text-sm ltr-iso">${it.de}</p><p class="text-xs text-slate-500 mt-0.5">${it.ar}</p></div>
+                        <button onclick="speakGerman('${it.de.replace(/'/g,"\\'")}',0.9)" class="px-2.5 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold shrink-0">🔊</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${list.map((it, i) => `<button onclick="dIdx=${i};renderDialogues(document.getElementById('app-content'))" class="shrink-0 px-3.5 py-2 rounded-2xl border text-xs font-extrabold ${dIdx===i?'bg-blue-600 text-white border-blue-600':'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">${it.em} ${it.title} (${it.level})</button>`).join('')}
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+              ${d.lines.map(l => {
+                const hide = dRoleplay && l.isUser;
+                return `
+                  <div class="flex items-start gap-3 ${l.isUser?'flex-row-reverse':''}">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl shrink-0">${l.av}</div>
+                    <div class="max-w-lg rounded-2xl p-4 border ${l.isUser?'bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900':'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">
+                      <div class="flex justify-between items-center gap-3 mb-1">
+                        <span class="text-[11px] font-bold text-slate-500">${l.sp}</span>
+                        <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[10px] font-bold font-de ltr-iso">${l.rule}</span>
+                      </div>
+                      ${hide ? `
+                        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-2">🎭 دورك: "${l.ar}"</p>
+                        <div class="flex gap-2">
+                          <button onclick="openMicModal('${l.de.replace(/'/g,"\\'")}','${l.ipa}','${l.ar}')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">🎤 انطق ردك</button>
+                          <button onclick="speakGerman('${l.de.replace(/'/g,"\\'")}',0.85)" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 text-xs font-bold">🔊 تلميح</button>
+                        </div>
+                      ` : `
+                        <p class="font-de font-bold text-sm sm:text-base ltr-iso">${l.de}</p>
+                        ${dShowIpa ? `<p class="font-ipa text-[11px] text-slate-400 ltr-iso mt-0.5">${l.ipa}</p>` : ''}
+                        <p class="text-xs text-slate-500 mt-1">${l.ar}</p>
+                        <div class="flex gap-1.5 mt-2">
+                          <button onclick="speakGerman('${l.de.replace(/'/g,"\\'")}',0.95,{pitch:${l.isUser?1.0:1.12}})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-xs font-bold">🔊</button>
+                          <button onclick="openMicModal('${l.de.replace(/'/g,"\\'")}','${l.ipa}','${l.ar}')" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 text-xs font-bold">🎤</button>
+                        </div>
+                      `}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          `}
+        </div>`;
+    }
+
+    /***********************************************************************
+     * 12. SECTION 7: EXAM ARENA (4 PLAYABLE MODES)
+     ***********************************************************************/
+    let exMode = null, exList = [], exI = 0, exScore = 0, exDone = false;
+
+    function renderExams(c) {
+      if (!exMode) {
+        c.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-pop">
+            ${[
+              { id:'gram', em:'📐', t:'اختبار القواعد الشامل (A2/B1)', d:'أسئلة متعددة الاختيارات مع شرح عربي لكل إجابة.', bg:'bg-blue-600' },
+              { id:'verbs', em:'⚡', t:'سباق الأفعال والأزمنة (Verben-Sprint)', d:'تدريب سريع على Präteritum و Perfekt لـ 18 فعلاً شاذّاً.', bg:'bg-purple-600' },
+              { id:'listen', em:'🎧', t:'تحدي الاستماع (Hörverständnis)', d:'اسمع الجملة الألمانية واختر المعنى الصحيح.', bg:'bg-emerald-600' },
+              { id:'mock', em:'🏆', t:'محاكاة Goethe/telc B1 السريعة', d:'اختبار مختلط من 10 أسئلة لقياس جاهزيتك للامتحان.', bg:'bg-rose-600' }
+            ].map(m => `
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div><div class="text-4xl mb-2">${m.em}</div><h3 class="font-black text-lg mb-1">${m.t}</h3><p class="text-xs text-slate-500 mb-5">${m.d}</p></div>
+                <button onclick="startExam('${m.id}')" class="w-full py-2.5 rounded-xl ${m.bg} text-white font-extrabold text-sm">ابدأ الاختبار ←</button>
+              </div>
+            `).join('')}
+          </div>`;
+        return;
+      }
+
+      if (exI >= exList.length) {
+        const pct = Math.round((exScore / exList.length) * 100);
+        if (pct >= 80) triggerConfetti();
+        c.innerHTML = `<div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 shadow-lg animate-pop"><div class="text-6xl mb-2">${pct>=80?'🏆':'💪'}</div><h3 class="text-2xl font-black">النتيجة: ${exScore} / ${exList.length} (${pct}%)</h3><p class="text-xs text-slate-500 mt-2">${pct>=80?'ممتاز! جاهزيتك رائعة لمستوى B1.':'جيد جداً! راجع القواعد والصوتيات وأعد المحاولة.'}</p><div class="flex gap-2 mt-6"><button onclick="startExam('${exMode}')" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">إعادة</button><button onclick="exMode=null;renderExams(document.getElementById('app-content'))" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">القائمة</button></div></div>`;
+        return;
+      }
+
+      const q = exList[exI];
+      c.innerHTML = `
+        <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm animate-pop">
+          <div class="flex justify-between items-center mb-4"><button onclick="exMode=null;renderExams(document.getElementById('app-content'))" class="text-xs font-bold text-slate-500">✕ خروج</button><span class="text-xs font-black">${exI+1} / ${exList.length}</span></div>
+          ${q.audio ? `<div class="text-center mb-4"><button onclick="speakGerman('${q.audio.replace(/'/g,"\\'")}',0.9)" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black text-sm shadow">🔊 استمع للجملة</button></div>` : `<h3 class="font-bold text-base mb-5 leading-relaxed">${q.q}</h3>`}
+          <div class="space-y-2.5">
+            ${q.opts.map((o, i) => `<button onclick="ansExam(${i})" ${exDone?'disabled':''} class="w-full text-right p-3.5 rounded-2xl border-2 font-bold text-sm transition ${exDone ? (i===q.ok?'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700':'opacity-60 border-slate-200') : 'border-slate-200 dark:border-slate-700 hover:border-blue-500'}"><span class="font-de ltr-iso">${o}</span></button>`).join('')}
+          </div>
+          ${exDone ? `<p class="text-xs font-bold text-blue-600 mt-3">💡 ${q.exp}</p><button onclick="exI++;exDone=false;renderExams(document.getElementById('app-content'))" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white font-bold text-sm">السؤال التالي ←</button>` : ''}
+        </div>`;
+    }
+
+    function shuf(a) { return [...a].sort(() => Math.random() - 0.5); }
+    function startExam(m) {
+      exMode = m; exI = 0; exScore = 0; exDone = false;
+      const gQs = filterByCefr(GRAMMAR_LESSONS).flatMap(l => l.quiz.map(q => ({ q: q.q, opts: q.opts, ok: q.ok, exp: q.exp })));
+      if (m === 'gram') exList = shuf(gQs).slice(0, 8);
+      else if (m === 'verbs') {
+        exList = shuf(VERB_SPRINT_DATA).slice(0, 8).map(v => {
+          const wrongs = shuf(VERB_SPRINT_DATA.filter(x => x.inf !== v.inf)).slice(0, 2).map(x => `${x.pr} / ${x.p2}`);
+          const opts = shuf([`${v.pr} / ${v.p2}`, ...wrongs]);
+          return { q: `ما هو الماضي (Präteritum / Perfekt) للفعل "${v.inf}" (${v.ar})؟`, opts, ok: opts.indexOf(`${v.pr} / ${v.p2}`), exp: `${v.inf} → ${v.pr} / ${v.p2}` };
+        });
+      } else if (m === 'listen') {
+        exList = shuf(VOCAB_DATA).slice(0, 6).map(w => {
+          const wrongs = shuf(VOCAB_DATA.filter(x => x.id !== w.id)).slice(0, 2).map(x => x.ar);
+          const opts = shuf([w.ar, ...wrongs]);
+          return { audio: w.ex, opts, ok: opts.indexOf(w.ar), exp: `${w.ex} = ${w.ar}` };
+        });
+      } else {
+        exList = shuf(gQs).slice(0, 10);
+      }
+      renderExams(document.getElementById('app-content'));
+    }
+    function ansExam(i) {
+      exDone = true;
+      if (i === exList[exI].ok) { exScore++; addXP(10); }
+      renderExams(document.getElementById('app-content'));
+    }
+
+    /***********************************************************************
+     * 13. INITIALIZATION
+     ***********************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderNav();
+      renderCurrentTab();
+    });
+  </script>
+</body>
+</html>
